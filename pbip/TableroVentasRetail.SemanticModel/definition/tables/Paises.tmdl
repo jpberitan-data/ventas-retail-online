@@ -1,9 +1,9 @@
 table Paises
-	lineageTag: 02fcbbf3-adee-4433-ab36-33361eec89f2
+	lineageTag: 950544ef-835d-43b3-8188-c5fa6bee612b
 
 	column 'Pais'
 		dataType: string
-		lineageTag: 7d92d28a-0e1f-4846-8e3a-8079632a05ad
+		lineageTag: 558dfda1-cd60-41db-b8b0-71f8ec1c46a5
 		summarizeBy: none
 		sourceColumn: Pais
 
@@ -11,7 +11,7 @@ table Paises
 
 	column 'PaisES'
 		dataType: string
-		lineageTag: 8330989c-2c54-464c-af4f-43429ad49d69
+		lineageTag: c03fae13-ac39-4367-a98a-84e7ff629c12
 		summarizeBy: none
 		sourceColumn: PaisES
 
@@ -19,7 +19,7 @@ table Paises
 
 	column 'Mercado'
 		dataType: string
-		lineageTag: b73ce408-9a45-4e99-8427-a4aca30751c2
+		lineageTag: 95897f97-78a1-40e5-b0fe-715147406bc2
 		summarizeBy: none
 		sourceColumn: Mercado
 

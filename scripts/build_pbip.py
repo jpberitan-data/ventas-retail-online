@@ -230,6 +230,20 @@ VAR Fin = CALCULATE ( MAX ( Pedidos[Fecha] ), REMOVEFILTERS () )
 RETURN
     "UCI Online Retail II · " & FORMAT ( Ini, "dd/mm/yyyy" ) & " al " & FORMAT ( Fin, "dd/mm/yyyy" )''')
 
+# Línea de variación bajo cada tarjeta del Resumen: enero a noviembre 2011 contra el mismo período 2010
+def var_en(expr):
+    return f'''
+VAR A = CALCULATE ( {expr}, REMOVEFILTERS ( Calendario ), Calendario[Año] = 2011, Calendario[MesNum] <= 11 )
+VAR B = CALCULATE ( {expr}, REMOVEFILTERS ( Calendario ), Calendario[Año] = 2010, Calendario[MesNum] <= 11 )
+RETURN
+    DIVIDE ( A - B, B )'''
+for base, expr in [('ventas netas', '[Ventas netas]'), ('pedidos', '[Pedidos]'), ('ticket', '[Ticket promedio]'), ('clientes', '[Clientes activos]')]:
+    m(f'Var ene-nov {base} %', 'Tarjetas', PCT1, var_en(expr))
+    m(f'Delta {base} (texto)', 'Tarjetas', None, f'FORMAT ( [Var ene-nov {base} %], "+0.0%;-0.0%;0.0%" ) & " ene-nov 2011 vs 2010"')
+    m(f'Delta {base} (color)', 'Tarjetas', None, f'IF ( [Var ene-nov {base} %] < 0, "#C0392B", "#1A8F4A" )')
+m('Delta crecimiento (texto)', 'Tarjetas', None, '"Ventas brutas, contra ene-nov 2010"')
+m('Delta crecimiento (color)', 'Tarjetas', None, '"#5E6B66"')
+
 mb = ''
 for name, folder, fmt, dax, desc in M:
     if desc:
@@ -308,6 +322,17 @@ def vis(page, key, vtype, x, y, wd, ht, roles=None, title=None, sort=None, objec
     wj(f'{RP}/definition/pages/{hx(page)}/visuals/{name}/visual.json', obj)
 
 
+def delta(page, key, x, y, wd, base, z):
+    """Tarjeta chica y sin caja con la variación, apoyada en la parte baja de la tarjeta principal."""
+    L = lambda v: {"expr": {"Literal": {"Value": v}}}
+    vis(page, key, 'card', x + 6, y + 82, wd - 12, 32, roles={"Values": [FM(f'Delta {base} (texto)')]},
+        objects={"labels": [{"properties": {"fontSize": L("10D"), "color": {"solid": {"color": {"expr": FM(f'Delta {base} (color)')}}}}}],
+                 "categoryLabels": [{"properties": {"show": L("false")}}]}, z=z)
+    f = f'{RP}/definition/pages/{hx(page)}/visuals/{hx(page + key)}/visual.json'; j = json.load(open(f))
+    j['visual']['visualContainerObjects'] = {k: [{"properties": {"show": L("false")}}] for k in ('background', 'border', 'dropShadow', 'title')}
+    wj(f, j)
+
+
 def textbox(page, key, x, y, wd, ht, runs, z=0):
     paras = [{"textRuns": [{"value": t, "textStyle": st} for t, st in para]} for para in runs]
     vis(page, key, 'textbox', x, y, wd, ht, objects={"general": [{"properties": {"paragraphs": paras}}]}, z=z)
@@ -331,7 +356,8 @@ vis('p1', 'sub', 'card', 912, 16, 344, 56, roles={"Values": [FM('Período (texto
 cards = [('k1', 'Ventas netas', 'Ventas netas'), ('k2', 'Pedidos', 'Pedidos'), ('k3', 'Ticket promedio', 'Ticket promedio'),
          ('k4', 'Clientes activos', 'Clientes con compra'), ('k5', 'Var ene-nov 2011 vs 2010 %', 'Crecimiento 2011 (ene-nov)')]
 for i, (k, meas, t) in enumerate(cards):
-    vis('p1', k, 'card', 24 + i * 248, 88, 232, 112, roles={"Values": [FM(meas)]}, title=t, z=i + 1)
+    vis('p1', k, 'card', 24 + i * 248, 88, 232, 120, roles={"Values": [FM(meas)]}, title=t, z=i + 1)
+    delta('p1', k + 'd', 24 + i * 248, 88, 232, ['ventas netas', 'pedidos', 'ticket', 'clientes', 'crecimiento'][i], 20 + i)
 vis('p1', 'mes', 'clusteredColumnChart', 24, 216, 820, 488,
     roles={"Category": [FC('Calendario', 'InicioMes')], "Y": [FM('Ventas brutas')]},
     title='Ventas brutas por mes (diciembre 2011 llega al día 9)', z=10)

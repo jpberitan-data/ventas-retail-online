@@ -1,11 +1,11 @@
 table VentasProductoMes
-	lineageTag: eca2da10-089b-4463-8872-bde72f30aa23
+	lineageTag: 14e495da-b438-408b-8f64-02a54982aeff
 
 	column 'Mes'
 		dataType: dateTime
 		isHidden
 		formatString: Short Date
-		lineageTag: 8b33aad9-2b4a-4cf8-94fa-57586bd861a1
+		lineageTag: 9a728290-4d9f-47c5-9b00-8792ecf3de87
 		summarizeBy: none
 		sourceColumn: Mes
 
@@ -14,7 +14,7 @@ table VentasProductoMes
 	column 'CodProducto'
 		dataType: string
 		isHidden
-		lineageTag: 24d2612b-cb43-4a14-9c29-9b9b0e2170a0
+		lineageTag: 62be9b79-21e5-4b51-839a-481b5e6baa0a
 		summarizeBy: none
 		sourceColumn: CodProducto
 
@@ -22,7 +22,7 @@ table VentasProductoMes
 
 	column 'Tipo'
 		dataType: string
-		lineageTag: 30c0932c-54fb-4622-8154-d54d7f45da3c
+		lineageTag: 4c760451-dd80-4531-839e-99a6e3165ea6
 		summarizeBy: none
 		sourceColumn: Tipo
 
@@ -31,7 +31,7 @@ table VentasProductoMes
 	column 'Unidades'
 		dataType: int64
 		isHidden
-		lineageTag: 43ee3eb4-2c93-4866-97a1-952ce7fa30f0
+		lineageTag: eda5d7eb-4aba-4a85-8b84-51b3f3eb6069
 		summarizeBy: none
 		sourceColumn: Unidades
 
@@ -41,7 +41,7 @@ table VentasProductoMes
 		dataType: double
 		isHidden
 		formatString: £#,0
-		lineageTag: d3c8fd5d-a28b-4aa3-99a6-530cd9941b75
+		lineageTag: edd3e1fc-5bff-421f-a365-8b66b4f5b6c3
 		summarizeBy: none
 		sourceColumn: Importe
 
@@ -50,7 +50,7 @@ table VentasProductoMes
 	column 'Lineas'
 		dataType: int64
 		isHidden
-		lineageTag: db4aa0d4-dd14-4214-a5af-45cc7df8592c
+		lineageTag: 57726ef1-54c5-4218-ab79-d77eacd0896e
 		summarizeBy: none
 		sourceColumn: Lineas
 
@@ -59,7 +59,7 @@ table VentasProductoMes
 	column 'Pedidos'
 		dataType: int64
 		isHidden
-		lineageTag: 805006aa-47f4-438d-8a34-6eb147ffa678
+		lineageTag: 6d9f0943-0ac6-4688-b49d-6fcac01ddd72
 		summarizeBy: none
 		sourceColumn: Pedidos
 
