@@ -1,0 +1,246 @@
+table Medidas
+	lineageTag: 1b97cc0f-7bd4-4192-90a0-b22f85dece94
+
+	/// Importe de las facturas de venta (cantidad × precio, libras esterlinas). Sin envíos, comisiones ni ajustes.
+	measure 'Ventas brutas' = CALCULATE ( SUM ( Pedidos[Importe] ), Pedidos[Tipo] = "Venta" )
+		formatString: £#,0
+		displayFolder: Ventas
+		lineageTag: 2625ac73-e919-47fe-956b-9364cc752163
+
+	/// Importe de las facturas de devolución (las que empiezan con C), en positivo.
+	measure 'Devoluciones' = - CALCULATE ( SUM ( Pedidos[Importe] ), Pedidos[Tipo] = "Devolución" )
+		formatString: £#,0
+		displayFolder: Ventas
+		lineageTag: 18615aab-986f-49a8-b113-f65590fd0d57
+
+	measure 'Ventas netas' = [Ventas brutas] - [Devoluciones]
+		formatString: £#,0
+		displayFolder: Ventas
+		lineageTag: 71fd6734-d6d5-41e8-9e05-74ffdd265b9b
+
+	/// Devoluciones sobre ventas brutas del mismo período.
+	measure 'Tasa de devolución %' = DIVIDE ( [Devoluciones], [Ventas brutas] )
+		formatString: 0.0%
+		displayFolder: Ventas
+		lineageTag: 16fa7884-a2d0-4afd-8936-c10003352c29
+
+	/// Cantidad de facturas de venta.
+	measure 'Pedidos' = CALCULATE ( COUNTROWS ( Pedidos ), Pedidos[Tipo] = "Venta" )
+		formatString: #,0
+		displayFolder: Ventas
+		lineageTag: 809518f2-bf7e-42e3-90bd-e7942b138397
+
+	/// Ventas brutas por pedido.
+	measure 'Ticket promedio' = DIVIDE ( [Ventas brutas], [Pedidos] )
+		formatString: £#,0.00
+		displayFolder: Ventas
+		lineageTag: cac4e86c-0172-4787-bd31-5f3579ab3eeb
+
+	measure 'Unidades vendidas' = CALCULATE ( SUM ( Pedidos[Unidades] ), Pedidos[Tipo] = "Venta" )
+		formatString: #,0
+		displayFolder: Ventas
+		lineageTag: b4356dfa-e62d-4370-93d5-ff505a5a2a89
+
+	measure 'Ventas año anterior' = CALCULATE ( [Ventas brutas], SAMEPERIODLASTYEAR ( Calendario[Date] ) )
+		formatString: £#,0
+		displayFolder: Ventas
+		lineageTag: ff757244-798f-43ea-8549-a53299d8955d
+
+	/// Contra el mismo período del año anterior. Diciembre 2011 está incompleto (termina el 9).
+	measure 'Var interanual %' =
+			VAR Ant = [Ventas año anterior]
+			RETURN
+			    IF ( NOT ISBLANK ( Ant ), DIVIDE ( [Ventas brutas] - Ant, Ant ) )
+		formatString: 0.0%
+		displayFolder: Ventas
+		lineageTag: b35cf9cc-e675-4f93-b2af-34a8e45da3ef
+
+	/// Comparación de años completos comparables: enero a noviembre.
+	measure 'Var ene-nov 2011 vs 2010 %' =
+			VAR V2011 = CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2011, Calendario[MesNum] <= 11 )
+			VAR V2010 = CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2010, Calendario[MesNum] <= 11 )
+			RETURN
+			    DIVIDE ( V2011 - V2010, V2010 )
+		formatString: 0.0%
+		displayFolder: Ventas
+		lineageTag: 8cb2a84e-757a-4bf3-8199-9068745d122b
+
+	measure 'Ventas internacionales' = CALCULATE ( [Ventas brutas], Paises[Mercado] = "Internacional" )
+		formatString: £#,0
+		displayFolder: Ventas
+		lineageTag: 3908181f-4ff0-4503-86ae-f0e8a458ef49
+
+	measure '% ventas Reino Unido' = DIVIDE ( CALCULATE ( [Ventas brutas], Paises[Mercado] = "Reino Unido" ), CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Paises ) ) )
+		formatString: 0.0%
+		displayFolder: Ventas
+		lineageTag: 1e9dcdc8-a40e-4bf4-81b7-71f16d86de78
+
+	/// Clientes identificados con al menos una compra en el período.
+	measure 'Clientes activos' =
+			CALCULATE (
+			    DISTINCTCOUNT ( Pedidos[CodCliente] ),
+			    Pedidos[Tipo] = "Venta",
+			    Clientes[Identificado] = TRUE ()
+			)
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 0f80eb23-ba75-4fe3-bc38-fabf60fbd8af
+
+	/// Clientes cuya primera compra cae en el período. En diciembre 2009 todos figuran como nuevos porque el dataset empieza ahí.
+	measure 'Clientes nuevos' =
+			VAR Ini = MIN ( Calendario[Date] )
+			VAR Fin = MAX ( Calendario[Date] )
+			RETURN
+			    CALCULATE ( [Clientes activos], Clientes[PrimeraCompra] >= Ini, Clientes[PrimeraCompra] <= Fin )
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 940818b1-ad66-4a64-848a-6450e562a09d
+
+	/// Clientes que compran en el período y ya habían comprado antes.
+	measure 'Clientes recurrentes' =
+			VAR Ini = MIN ( Calendario[Date] )
+			RETURN
+			    CALCULATE ( [Clientes activos], Clientes[PrimeraCompra] < Ini )
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 121279ff-897a-456a-98a5-6800970b21bd
+
+	measure '% clientes recurrentes' = DIVIDE ( [Clientes recurrentes], [Clientes activos] )
+		formatString: 0%
+		displayFolder: Clientes
+		lineageTag: 7ff758fa-3b4f-4167-a755-0e1845e13357
+
+	measure 'Pedidos por cliente' = DIVIDE ( CALCULATE ( [Pedidos], Clientes[Identificado] = TRUE () ), [Clientes activos] )
+		formatString: 0.0
+		displayFolder: Clientes
+		lineageTag: b4a99bfd-ee32-4a5c-8f30-b529ef042a7d
+
+	measure '% ventas sin cliente identificado' = DIVIDE ( CALCULATE ( [Ventas brutas], Clientes[Identificado] = FALSE () ), [Ventas brutas] )
+		formatString: 0.0%
+		displayFolder: Clientes
+		lineageTag: b3f7555a-7b24-47ed-9432-1cdd8ee4cb87
+
+	/// Clientes con al menos una compra en los dos años (base de la segmentación RFM).
+	measure 'Clientes RFM' = CALCULATE ( COUNTROWS ( Clientes ), NOT ISBLANK ( Clientes[R] ) )
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 8d0f2c8c-e51e-4578-abc8-a315299c5b48
+
+	measure '% de clientes' = DIVIDE ( [Clientes RFM], CALCULATE ( [Clientes RFM], REMOVEFILTERS ( Clientes[Segmento], Clientes[SegmentoOrden] ) ) )
+		formatString: 0%
+		displayFolder: Clientes
+		lineageTag: 3d323dff-4d37-4d73-94df-bb13fc59646a
+
+	/// Ventas brutas históricas de los clientes en contexto (todo el período, no responde a filtros de fecha).
+	measure 'Ventas 2 años' = CALCULATE ( SUM ( Clientes[VentasBrutas] ), NOT ISBLANK ( Clientes[R] ) )
+		formatString: £#,0
+		displayFolder: Clientes
+		lineageTag: 97306fe4-4684-477f-8503-35b1cd747924
+
+	measure '% de ventas' = DIVIDE ( [Ventas 2 años], CALCULATE ( [Ventas 2 años], REMOVEFILTERS ( Clientes[Segmento], Clientes[SegmentoOrden] ) ) )
+		formatString: 0%
+		displayFolder: Clientes
+		lineageTag: 444bbadf-3f0e-4681-8fcb-3a480c9bf719
+
+	measure '% ventas top 20% clientes' = DIVIDE ( CALCULATE ( [Ventas 2 años], Clientes[Top20] = TRUE () ), CALCULATE ( [Ventas 2 años], REMOVEFILTERS ( Clientes ) ) )
+		formatString: 0%
+		displayFolder: Clientes
+		lineageTag: cab109b4-cfad-4395-9313-9c9d81f76be6
+
+	measure '% clientes con una sola compra' = DIVIDE ( CALCULATE ( [Clientes RFM], Clientes[Pedidos] = 1 ), [Clientes RFM] )
+		formatString: 0%
+		displayFolder: Clientes
+		lineageTag: a8eea728-e0ad-4b09-bb29-167985704649
+
+	measure 'Recencia mediana (días)' = CALCULATE ( MEDIAN ( Clientes[RecenciaDias] ), NOT ISBLANK ( Clientes[R] ) )
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 249b40bc-ad27-4c62-835e-a47320797a3d
+
+	/// Clientes cuya primera compra cae en el trimestre de la cohorte.
+	measure 'Tamaño de cohorte' = CALCULATE ( COUNTROWS ( Clientes ), Clientes[Cohorte] <> "" )
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 3ae68f16-ca5e-40e1-8a36-0e1894731fde
+
+	/// En la matriz: filas Clientes[Cohorte], columnas Pedidos[TrimDesdeAlta]. Parte de la cohorte que vuelve a comprar N trimestres después del alta.
+	measure 'Retención cohorte %' = DIVIDE ( [Clientes activos], [Tamaño de cohorte] )
+		formatString: 0%
+		displayFolder: Clientes
+		lineageTag: 264a8dd4-bc58-4e7b-886c-63215d5d5edf
+
+	measure 'Ventas producto' = CALCULATE ( SUM ( VentasProductoMes[Importe] ), VentasProductoMes[Tipo] = "Venta" )
+		formatString: £#,0
+		displayFolder: Productos
+		lineageTag: 311fb0a5-f781-4603-ba48-6515fbf2565b
+
+	measure 'Devoluciones producto' = - CALCULATE ( SUM ( VentasProductoMes[Importe] ), VentasProductoMes[Tipo] = "Devolución" )
+		formatString: £#,0
+		displayFolder: Productos
+		lineageTag: 5cba49df-f577-41c6-a27c-82fb24986e8b
+
+	measure 'Tasa de devolución producto %' = DIVIDE ( [Devoluciones producto], [Ventas producto] )
+		formatString: 0.0%
+		displayFolder: Productos
+		lineageTag: b2f3133f-6e23-4e2e-9531-3efc0b482bf4
+
+	/// Ventas menos devoluciones. Es la base del ranking y de las clases ABC: un pedido grande devuelto entero no cuenta como venta.
+	measure 'Ventas netas producto' = [Ventas producto] - [Devoluciones producto]
+		formatString: £#,0
+		displayFolder: Productos
+		lineageTag: cb10c7b5-b642-49b8-9ba0-94705cb353ac
+
+	measure 'Unidades producto' = CALCULATE ( SUM ( VentasProductoMes[Unidades] ), VentasProductoMes[Tipo] = "Venta" )
+		formatString: #,0
+		displayFolder: Productos
+		lineageTag: 1bd0c652-a506-4886-a19d-1463eca722b0
+
+	measure 'Productos con venta' = CALCULATE ( DISTINCTCOUNT ( VentasProductoMes[CodProducto] ), VentasProductoMes[Tipo] = "Venta" )
+		formatString: #,0
+		displayFolder: Productos
+		lineageTag: 897afd36-c444-4889-8ff5-321cf3533fe9
+
+	measure '% de ventas producto' = DIVIDE ( [Ventas netas producto], CALCULATE ( [Ventas netas producto], REMOVEFILTERS ( Productos ) ) )
+		formatString: 0%
+		displayFolder: Productos
+		lineageTag: f59f5381-ec7b-4437-915e-6b7f607538cd
+
+	measure '% de productos' = DIVIDE ( [Productos con venta], CALCULATE ( [Productos con venta], REMOVEFILTERS ( Productos ) ) )
+		formatString: 0%
+		displayFolder: Productos
+		lineageTag: 040edf4c-6b66-400d-b400-0a4bec187124
+
+	/// Parte acumulada de las ventas netas hasta este producto, ordenando de mayor a menor.
+	measure 'Pareto % acumulado' =
+			VAR V = [Ventas netas producto]
+			VAR T =
+			    FILTER ( ADDCOLUMNS ( ALLSELECTED ( Productos[Producto] ), "@v", [Ventas netas producto] ), [@v] > 0 )
+			VAR Tot = SUMX ( T, [@v] )
+			RETURN
+			    IF ( NOT ISBLANK ( V ), DIVIDE ( SUMX ( FILTER ( T, [@v] >= V ), [@v] ), Tot ) )
+		formatString: 0.0%
+		displayFolder: Productos
+		lineageTag: 2dc3f6e2-e4a6-47a0-ac48-d80280135cda
+
+	measure 'Período (texto)' =
+			VAR Ini = CALCULATE ( MIN ( Pedidos[Fecha] ), REMOVEFILTERS () )
+			VAR Fin = CALCULATE ( MAX ( Pedidos[Fecha] ), REMOVEFILTERS () )
+			RETURN
+			    "UCI Online Retail II · " & FORMAT ( Ini, "dd/mm/yyyy" ) & " al " & FORMAT ( Fin, "dd/mm/yyyy" )
+		displayFolder: Textos
+		lineageTag: 450c1985-1c9c-48ea-a9f5-11f6a639a384
+
+	column 'Columna'
+		dataType: int64
+		isHidden
+		lineageTag: 7398d7b0-e396-45d4-8b33-3754d6cf9391
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW ( "x", 0 )
+

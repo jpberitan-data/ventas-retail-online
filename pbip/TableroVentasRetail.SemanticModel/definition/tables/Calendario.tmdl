@@ -1,0 +1,89 @@
+table Calendario
+	dataCategory: Time
+	lineageTag: 144912c0-0665-4ed6-b534-9daa0a341313
+
+	column 'Date'
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: a05ab3ac-a4f1-473a-a9f8-a6bad378986f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'InicioMes'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 3e015a65-dc1a-41c1-80f8-5c09c16b9006
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [InicioMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año'
+		dataType: int64
+		formatString: 0
+		lineageTag: 65748f22-d069-47fc-a1d6-61de7e6b7fe0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MesNum'
+		dataType: int64
+		isHidden
+		lineageTag: 2609c96f-572b-40a8-b3cf-180502e6874d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes'
+		dataType: string
+		lineageTag: baae216b-ad59-4319-a0bb-97bb13249b52
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: 'MesNum'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trimestre'
+		dataType: string
+		lineageTag: 5b1adf9d-7ae2-4eb3-b0ba-cab4f320c14a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AñoMesNum'
+		dataType: int64
+		isHidden
+		lineageTag: 4668bdd7-0d99-434b-adc0-48435bdfe139
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AñoMesNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				VAR Base = CALENDAR ( DATE ( 2009, 12, 1 ), DATE ( 2011, 12, 31 ) )
+				RETURN
+				    ADDCOLUMNS (
+				        Base,
+				        "InicioMes", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),
+				        "Año", YEAR ( [Date] ),
+				        "MesNum", MONTH ( [Date] ),
+				        "Mes", SWITCH ( MONTH ( [Date] ), 1, "ene", 2, "feb", 3, "mar", 4, "abr", 5, "may", 6, "jun", 7, "jul", 8, "ago", 9, "set", 10, "oct", 11, "nov", 12, "dic" ),
+				        "Trimestre", "T" & ROUNDUP ( MONTH ( [Date] ) / 3, 0 ),
+				        "AñoMesNum", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				    )
+

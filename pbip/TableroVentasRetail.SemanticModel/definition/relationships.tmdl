@@ -1,0 +1,20 @@
+relationship 36ea26e0-bd77-4c32-a3e7-603352aff2cb
+	fromColumn: Pedidos.Fecha
+	toColumn: Calendario.Date
+
+relationship 8fdc7a0a-d604-4bfb-8353-ee7a55764b48
+	fromColumn: Pedidos.CodCliente
+	toColumn: Clientes.CodCliente
+
+relationship deb02854-189d-40db-93b9-f6e9551140ae
+	fromColumn: Pedidos.Pais
+	toColumn: Paises.Pais
+
+relationship 7353627d-e4e5-4da4-8095-439d7fdef1c4
+	fromColumn: VentasProductoMes.Mes
+	toColumn: Calendario.Date
+
+relationship e4fc9fdb-0dfb-44de-a237-46063c113412
+	fromColumn: VentasProductoMes.CodProducto
+	toColumn: Productos.CodProducto
+

@@ -1,0 +1,79 @@
+table VentasProductoMes
+	lineageTag: eca2da10-089b-4463-8872-bde72f30aa23
+
+	column 'Mes'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 8b33aad9-2b4a-4cf8-94fa-57586bd861a1
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CodProducto'
+		dataType: string
+		isHidden
+		lineageTag: 24d2612b-cb43-4a14-9c29-9b9b0e2170a0
+		summarizeBy: none
+		sourceColumn: CodProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo'
+		dataType: string
+		lineageTag: 30c0932c-54fb-4622-8154-d54d7f45da3c
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidades'
+		dataType: int64
+		isHidden
+		lineageTag: 43ee3eb4-2c93-4866-97a1-952ce7fa30f0
+		summarizeBy: none
+		sourceColumn: Unidades
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Importe'
+		dataType: double
+		isHidden
+		formatString: £#,0
+		lineageTag: d3c8fd5d-a28b-4aa3-99a6-530cd9941b75
+		summarizeBy: none
+		sourceColumn: Importe
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lineas'
+		dataType: int64
+		isHidden
+		lineageTag: db4aa0d4-dd14-4214-a5af-45cc7df8592c
+		summarizeBy: none
+		sourceColumn: Lineas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pedidos'
+		dataType: int64
+		isHidden
+		lineageTag: 805006aa-47f4-438d-8a34-6eb147ffa678
+		summarizeBy: none
+		sourceColumn: Pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VentasProductoMes = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "ventas_producto_mes.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Mes", type date}, {"CodProducto", type text}, {"Tipo", type text}, {"Unidades", Int64.Type}, {"Importe", type number}, {"Lineas", Int64.Type}, {"Pedidos", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

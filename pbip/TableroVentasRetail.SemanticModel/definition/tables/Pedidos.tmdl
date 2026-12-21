@@ -1,0 +1,95 @@
+table Pedidos
+	lineageTag: 1e950fc8-d1fc-4d07-ba8a-3bb18d5afd92
+
+	column 'Factura'
+		dataType: string
+		lineageTag: 988100e8-9d55-4939-938b-d5afc0cb5ee8
+		summarizeBy: none
+		sourceColumn: Factura
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 29e6c81a-a53a-4cd6-9d62-dc5f6603f609
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CodCliente'
+		dataType: string
+		isHidden
+		lineageTag: 57024db0-96cf-4e69-af22-b35256681e29
+		summarizeBy: none
+		sourceColumn: CodCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pais'
+		dataType: string
+		isHidden
+		lineageTag: 851ce4da-296e-4951-a084-d97e7f8bb049
+		summarizeBy: none
+		sourceColumn: Pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo'
+		dataType: string
+		lineageTag: c98914c3-d041-4a7c-9f41-dd25828094c7
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lineas'
+		dataType: int64
+		isHidden
+		lineageTag: c199b337-6d3e-4c51-9b64-8d432818ff6c
+		summarizeBy: none
+		sourceColumn: Lineas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidades'
+		dataType: int64
+		isHidden
+		lineageTag: 17ee3f82-ce8a-45a2-9746-5c82d8a3f11d
+		summarizeBy: none
+		sourceColumn: Unidades
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Importe'
+		dataType: double
+		isHidden
+		formatString: £#,0
+		lineageTag: a0b03d71-0034-42b5-9dbd-bc2a3cc5401d
+		summarizeBy: none
+		sourceColumn: Importe
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TrimDesdeAlta'
+		dataType: int64
+		lineageTag: 32d02d93-8c97-41a4-8011-8b7142e3b945
+		summarizeBy: none
+		sourceColumn: TrimDesdeAlta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pedidos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "pedidos.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Factura", type text}, {"Fecha", type date}, {"CodCliente", type text}, {"Pais", type text}, {"Tipo", type text}, {"Lineas", Int64.Type}, {"Unidades", Int64.Type}, {"Importe", type number}, {"TrimDesdeAlta", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

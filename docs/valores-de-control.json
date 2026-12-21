@@ -1,0 +1,457 @@
+{
+ "controles": {
+  "filas_por_hoja": {
+   "Year 2009-2010": 525461,
+   "Year 2010-2011": 541910
+  },
+  "filas_originales": 1067371,
+  "duplicados_exactos_quitados": 34335,
+  "codigos_no_estandar": [
+   "ADJUST",
+   "ADJUST2",
+   "AMAZONFEE",
+   "B",
+   "BANK CHARGES",
+   "C2",
+   "C3",
+   "CRUK",
+   "D",
+   "DCGS0003",
+   "DCGS0004",
+   "DCGS0006",
+   "DCGS0016",
+   "DCGS0027",
+   "DCGS0036",
+   "DCGS0037",
+   "DCGS0039",
+   "DCGS0041",
+   "DCGS0044",
+   "DCGS0053",
+   "DCGS0055",
+   "DCGS0056",
+   "DCGS0057",
+   "DCGS0058",
+   "DCGS0059",
+   "DCGS0060",
+   "DCGS0062",
+   "DCGS0066N",
+   "DCGS0066P",
+   "DCGS0067",
+   "DCGS0068",
+   "DCGS0069",
+   "DCGS0070",
+   "DCGS0071",
+   "DCGS0072",
+   "DCGS0073",
+   "DCGS0074",
+   "DCGS0075",
+   "DCGS0076",
+   "DCGSLBOY",
+   "DCGSLGIRL",
+   "DCGSSBOY",
+   "DCGSSGIRL",
+   "DOT",
+   "GIFT",
+   "GIFT_0001_10",
+   "GIFT_0001_20",
+   "GIFT_0001_30",
+   "GIFT_0001_40",
+   "GIFT_0001_50",
+   "GIFT_0001_60",
+   "GIFT_0001_70",
+   "GIFT_0001_80",
+   "GIFT_0001_90",
+   "M",
+   "PADS",
+   "POST",
+   "S",
+   "SP1002",
+   "TEST001",
+   "TEST002"
+  ],
+  "servicios_quitados": {
+   "filas": 5820,
+   "importe": -71901.95,
+   "por_codigo": {
+    "POST": {
+     "filas": 2086,
+     "importe": 110430.41
+    },
+    "DOT": {
+     "filas": 1425,
+     "importe": 309844.1
+    },
+    "M": {
+     "filas": 1392,
+     "importe": -83311.28
+    },
+    "C2": {
+     "filas": 277,
+     "importe": 13136.0
+    },
+    "D": {
+     "filas": 173,
+     "importe": -12879.63
+    },
+    "S": {
+     "filas": 101,
+     "importe": -5991.11
+    },
+    "BANK CHARGES": {
+     "filas": 100,
+     "importe": -35482.25
+    },
+    "ADJUST": {
+     "filas": 67,
+     "importe": 6835.24
+    },
+    "AMAZONFEE": {
+     "filas": 36,
+     "importe": -221520.5
+    },
+    "GIFT_0001_30": {
+     "filas": 29,
+     "importe": 610.09
+    },
+    "GIFT_0001_20": {
+     "filas": 29,
+     "importe": 471.06
+    },
+    "PADS": {
+     "filas": 19,
+     "importe": -36.58
+    },
+    "GIFT_0001_10": {
+     "filas": 16,
+     "importe": 126.21
+    },
+    "CRUK": {
+     "filas": 16,
+     "importe": -7933.43
+    },
+    "TEST001": {
+     "filas": 15,
+     "importe": 202.5
+    },
+    "GIFT_0001_50": {
+     "filas": 8,
+     "importe": 253.59
+    },
+    "GIFT_0001_40": {
+     "filas": 7,
+     "importe": 166.09
+    },
+    "B": {
+     "filas": 6,
+     "importe": -147614.08
+    },
+    "GIFT_0001_80": {
+     "filas": 4,
+     "importe": 0.0
+    },
+    "ADJUST2": {
+     "filas": 3,
+     "importe": 731.05
+    },
+    "GIFT_0001_70": {
+     "filas": 3,
+     "importe": 59.57
+    },
+    "GIFT_0001_90": {
+     "filas": 2,
+     "importe": 0.0
+    },
+    "TEST002": {
+     "filas": 2,
+     "importe": 1.0
+    },
+    "GIFT_0001_60": {
+     "filas": 2,
+     "importe": 0.0
+    },
+    "C3": {
+     "filas": 1,
+     "importe": 0.0
+    }
+   }
+  },
+  "quitadas": {
+   "ajustes_deuda_incobrable (factura A)": 6,
+   "servicios_no_producto": 5814,
+   "precio_cero_o_negativo": 5962,
+   "venta_con_cantidad_<=0 (ajustes de stock)": 0,
+   "devolucion_con_cantidad_>=0": 0
+  },
+  "filas_limpias": 1021254,
+  "filas_quitadas_filtros": 11782,
+  "facturas_con_mas_de_un_cliente_pais_o_dia": 0
+ },
+ "metricas": {
+  "periodo": [
+   "2009-12-01",
+   "2011-12-09"
+  ],
+  "ventas_brutas": 19643861.62,
+  "devoluciones": 716425.97,
+  "ventas_netas": 18927435.65,
+  "tasa_devolucion": 0.0365,
+  "pedidos": 39516,
+  "ticket_promedio": 497.11,
+  "clientes_compradores": 5852,
+  "pct_ventas_sin_id": 0.1311,
+  "productos_con_venta": 4724,
+  "paises": 43,
+  "pct_ventas_reino_unido": 0.8553,
+  "ventas_por_mes": {
+   "2009-12": 797901.16,
+   "2010-01": 612297.42,
+   "2010-02": 537909.67,
+   "2010-03": 761705.98,
+   "2010-04": 646340.93,
+   "2010-05": 643492.03,
+   "2010-06": 696583.19,
+   "2010-07": 632994.32,
+   "2010-08": 674037.72,
+   "2010-09": 869243.12,
+   "2010-10": 1094435.98,
+   "2010-11": 1429700.78,
+   "2010-12": 775638.36,
+   "2011-01": 670380.24,
+   "2011-02": 507799.87,
+   "2011-03": 689833.51,
+   "2011-04": 515377.99,
+   "2011-05": 739953.0,
+   "2011-06": 737558.98,
+   "2011-07": 688219.34,
+   "2011-08": 724216.5,
+   "2011-09": 1028320.38,
+   "2011-10": 1103314.25,
+   "2011-11": 1452115.98,
+   "2011-12": 614490.92
+  },
+  "ventas_ene_nov_2010": 8598741.14,
+  "ventas_ene_nov_2011": 8857090.04,
+  "var_ene_nov_2011_vs_2010": 0.03,
+  "ticket_ene_nov_2010": 475.67,
+  "pedidos_ene_nov_2010": 18077,
+  "clientes_ene_nov_2010": 4127,
+  "ticket_ene_nov_2011": 508.82,
+  "pedidos_ene_nov_2011": 17407,
+  "clientes_ene_nov_2011": 4168,
+  "pct_ventas_top20_clientes": 0.7717,
+  "pct_clientes_una_sola_compra": 0.2765,
+  "pct_clientes_recompra": 0.7235,
+  "segmentos": {
+   "Campeones": {
+    "clientes": 1464,
+    "ventas": 11770044.16,
+    "recencia_mediana": 17.0,
+    "pct_clientes": 0.25,
+    "pct_ventas": 0.69
+   },
+   "En riesgo": {
+    "clientes": 830,
+    "ventas": 1597428.51,
+    "recencia_mediana": 374.0,
+    "pct_clientes": 0.14,
+    "pct_ventas": 0.09
+   },
+   "Leales": {
+    "clientes": 1217,
+    "ventas": 2463440.75,
+    "recencia_mediana": 73.0,
+    "pct_clientes": 0.21,
+    "pct_ventas": 0.14
+   },
+   "Necesitan atención": {
+    "clientes": 384,
+    "ventas": 205569.76,
+    "recencia_mediana": 92.5,
+    "pct_clientes": 0.07,
+    "pct_ventas": 0.01
+   },
+   "Nuevos": {
+    "clientes": 446,
+    "ventas": 411276.37,
+    "recencia_mediana": 27.0,
+    "pct_clientes": 0.08,
+    "pct_ventas": 0.02
+   },
+   "Perdidos": {
+    "clientes": 1511,
+    "ventas": 620823.17,
+    "recencia_mediana": 433.0,
+    "pct_clientes": 0.26,
+    "pct_ventas": 0.04
+   }
+  },
+  "productos_clase_A": 1038,
+  "pct_productos_clase_A": 0.2197,
+  "top10_productos_netas": [
+   [
+    "Regency Cakestand 3 Tier",
+    314045.0
+   ],
+   [
+    "White Hanging Heart T-Light Holder",
+    251782.0
+   ],
+   [
+    "Jumbo Bag Red Retrospot",
+    180512.0
+   ],
+   [
+    "Party Bunting",
+    147080.0
+   ],
+   [
+    "Assorted Colour Bird Ornament",
+    128550.0
+   ],
+   [
+    "Paper Chain Kit 50's Christmas",
+    116299.0
+   ],
+   [
+    "Chilli Lights",
+    79905.0
+   ],
+   [
+    "Small Popcorn Holder",
+    78904.0
+   ],
+   [
+    "Jumbo Bag Pink Polkadot",
+    75458.0
+   ],
+   [
+    "Rotating Silver Angels T-Light Hldr",
+    70970.0
+   ]
+  ],
+  "top_tasa_devolucion_productos_ventas>=5000": [
+   [
+    "Paper Craft , Little Birdie",
+    1.0
+   ],
+   [
+    "Medium Ceramic Top Storage Jar",
+    0.9483
+   ],
+   [
+    "Pantry Chopping Board",
+    0.8184
+   ],
+   [
+    "Small Fairy Cake Fridge Magnets",
+    0.5303
+   ],
+   [
+    "White Cherry Lights",
+    0.3558
+   ],
+   [
+    "Love Garland Painted Zinc",
+    0.3261
+   ],
+   [
+    "Light Pink Cherry Lights",
+    0.3187
+   ],
+   [
+    "Pink Cherry Lights",
+    0.2917
+   ],
+   [
+    "Fairy Cake Flannel Assorted Colour",
+    0.2603
+   ],
+   [
+    "Vintage Blue Kitchen Cabinet",
+    0.255
+   ]
+  ],
+  "retencion_cohortes": {
+   "2009-T4": {
+    "0": 1.0,
+    "1": 0.6299,
+    "2": 0.6477,
+    "3": 0.591,
+    "4": 0.6961,
+    "5": 0.4963,
+    "6": 0.4984,
+    "7": 0.4826,
+    "8": 0.5594
+   },
+   "2010-T1": {
+    "0": 1.0,
+    "1": 0.5135,
+    "2": 0.4932,
+    "3": 0.5084,
+    "4": 0.3716,
+    "5": 0.3767,
+    "6": 0.386,
+    "7": 0.353
+   },
+   "2010-T2": {
+    "0": 1.0,
+    "1": 0.3897,
+    "2": 0.4363,
+    "3": 0.2181,
+    "4": 0.3076,
+    "5": 0.2819,
+    "6": 0.3088
+   },
+   "2010-T3": {
+    "0": 1.0,
+    "1": 0.4566,
+    "2": 0.2521,
+    "3": 0.2606,
+    "4": 0.322,
+    "5": 0.3118
+   },
+   "2010-T4": {
+    "0": 1.0,
+    "1": 0.2059,
+    "2": 0.242,
+    "3": 0.2098,
+    "4": 0.3514
+   },
+   "2011-T1": {
+    "0": 1.0,
+    "1": 0.4016,
+    "2": 0.3245,
+    "3": 0.3537
+   },
+   "2011-T2": {
+    "0": 1.0,
+    "1": 0.4277,
+    "2": 0.3908
+   },
+   "2011-T3": {
+    "0": 1.0,
+    "1": 0.5076
+   },
+   "2011-T4": {
+    "0": 1.0
+   }
+  },
+  "tamano_cohortes": {
+   "2009-T4": 951,
+   "2010-T1": 1184,
+   "2010-T2": 816,
+   "2010-T3": 587,
+   "2010-T4": 777,
+   "2011-T1": 376,
+   "2011-T2": 325,
+   "2011-T3": 396,
+   "2011-T4": 440
+  }
+ },
+ "paises_sin_traduccion": [],
+ "textos": {
+  "p1": "Las ventas de enero a noviembre crecieron 3,0% en 2011, con 3,7% menos pedidos: el crecimiento vino del ticket promedio, que pasó de £476 a £509. Septiembre a noviembre concentra 40% de las ventas del año y 85% de todo se vende en Reino Unido.",
+  "p2": "El 20% de los clientes que más compra explica 77% de las ventas y 72% de los clientes volvió a comprar al menos una vez. Las cohortes captadas desde 2010 vuelven entre 21% y 51% por trimestre, contra 48% a 70% de la base que ya compraba en diciembre 2009.",
+  "p3": "1.038 productos, 22% de los que tienen venta, hacen 80% de las ventas netas. La devolución general es 3,6%, pero dos pedidos gigantes devueltos enteros (80.995 Paper Craft Little Birdie y 74.215 frascos de cerámica) inflan las ventas brutas: por eso el ranking usa ventas netas."
+ }
+}

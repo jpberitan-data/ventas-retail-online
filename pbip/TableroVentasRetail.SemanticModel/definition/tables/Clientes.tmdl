@@ -1,0 +1,159 @@
+table Clientes
+	lineageTag: ff47dbc1-5539-4e90-a4ad-6abeb1eb95d4
+
+	column 'CodCliente'
+		dataType: string
+		lineageTag: aaf1159e-124c-4370-ab87-2832077f64e0
+		summarizeBy: none
+		sourceColumn: CodCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Identificado'
+		dataType: boolean
+		lineageTag: 4205bfc6-5e1e-46c1-b8d3-7a558f74e5e8
+		summarizeBy: none
+		sourceColumn: Identificado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pais'
+		dataType: string
+		isHidden
+		lineageTag: 2777d261-f85f-4e2b-898d-a9d1db6ad399
+		summarizeBy: none
+		sourceColumn: Pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PrimeraCompra'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7fe453d0-b717-4232-b68d-fa55ba27fdf3
+		summarizeBy: none
+		sourceColumn: PrimeraCompra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UltimaCompra'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 133f8d92-8d21-405e-8897-2d9c564f147d
+		summarizeBy: none
+		sourceColumn: UltimaCompra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cohorte'
+		dataType: string
+		lineageTag: 7e3777fc-9754-4f59-96b4-9461fa23d99b
+		summarizeBy: none
+		sourceColumn: Cohorte
+		sortByColumn: 'CohorteOrden'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CohorteOrden'
+		dataType: int64
+		isHidden
+		lineageTag: da7f5627-21d4-4865-9b6a-007e245d2c88
+		summarizeBy: none
+		sourceColumn: CohorteOrden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pedidos'
+		dataType: int64
+		lineageTag: 194c97a7-b559-4293-8602-67e81648c239
+		summarizeBy: none
+		sourceColumn: Pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VentasBrutas'
+		dataType: double
+		formatString: £#,0
+		lineageTag: 0ca9d787-7111-43c1-a185-7bf794e4fdda
+		summarizeBy: none
+		sourceColumn: VentasBrutas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RecenciaDias'
+		dataType: int64
+		lineageTag: 2460c790-fa95-4649-9de0-f8d181a5c4a3
+		summarizeBy: none
+		sourceColumn: RecenciaDias
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'R'
+		dataType: int64
+		lineageTag: 3e5637d7-79ef-48e1-a7b8-83fd3172c43b
+		summarizeBy: none
+		sourceColumn: R
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'F'
+		dataType: int64
+		lineageTag: 166883d4-fb82-42f3-a4f5-5cd1fd536cbd
+		summarizeBy: none
+		sourceColumn: F
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'M'
+		dataType: int64
+		lineageTag: b58f9271-8df3-44e0-8469-2c751fe98513
+		summarizeBy: none
+		sourceColumn: M
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RFM'
+		dataType: string
+		lineageTag: 420753b8-f62b-4919-9a6e-e31992eb11ce
+		summarizeBy: none
+		sourceColumn: RFM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segmento'
+		dataType: string
+		lineageTag: e298ed08-8d44-41e9-a31c-55cad7caef2f
+		summarizeBy: none
+		sourceColumn: Segmento
+		sortByColumn: 'SegmentoOrden'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SegmentoOrden'
+		dataType: int64
+		isHidden
+		lineageTag: 76c03067-0d4e-4bf5-9797-5fccaf4c0a57
+		summarizeBy: none
+		sourceColumn: SegmentoOrden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Top20'
+		dataType: boolean
+		lineageTag: c0cf9b73-3401-485d-9240-13ebcabcb5b0
+		summarizeBy: none
+		sourceColumn: Top20
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clientes = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_cliente.csv"), [Delimiter = ",", Columns = 17, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"CodCliente", type text}, {"Identificado", type logical}, {"Pais", type text}, {"PrimeraCompra", type date}, {"UltimaCompra", type date}, {"Cohorte", type text}, {"CohorteOrden", Int64.Type}, {"Pedidos", Int64.Type}, {"VentasBrutas", type number}, {"RecenciaDias", Int64.Type}, {"R", Int64.Type}, {"F", Int64.Type}, {"M", Int64.Type}, {"RFM", type text}, {"Segmento", type text}, {"SegmentoOrden", Int64.Type}, {"Top20", type logical}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

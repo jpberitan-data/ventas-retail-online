@@ -1,0 +1,39 @@
+table Paises
+	lineageTag: 02fcbbf3-adee-4433-ab36-33361eec89f2
+
+	column 'Pais'
+		dataType: string
+		lineageTag: 7d92d28a-0e1f-4846-8e3a-8079632a05ad
+		summarizeBy: none
+		sourceColumn: Pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PaisES'
+		dataType: string
+		lineageTag: 8330989c-2c54-464c-af4f-43429ad49d69
+		summarizeBy: none
+		sourceColumn: PaisES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mercado'
+		dataType: string
+		lineageTag: b73ce408-9a45-4e99-8427-a4aca30751c2
+		summarizeBy: none
+		sourceColumn: Mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Paises = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_pais.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Pais", type text}, {"PaisES", type text}, {"Mercado", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+
