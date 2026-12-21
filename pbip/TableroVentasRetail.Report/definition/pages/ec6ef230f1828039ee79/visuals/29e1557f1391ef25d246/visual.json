@@ -21,9 +21,10 @@
                   {
                     "value": "Ventas de un comercio online del Reino Unido",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "20pt",
-                      "color": "#252423"
+                      "fontWeight": "normal",
+                      "fontSize": "22pt",
+                      "color": "#F4EFE3",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]

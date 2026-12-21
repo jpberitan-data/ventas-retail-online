@@ -23,7 +23,8 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt",
-                      "color": "#252423"
+                      "color": "#14563F",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]
@@ -34,7 +35,8 @@
                     "value": "Las ventas de enero a noviembre crecieron 3,0% en 2011, con 3,7% menos pedidos: el crecimiento vino del ticket promedio, que pasó de £476 a £509. Septiembre a noviembre concentra 40% de las ventas del año y 85% de todo se vende en Reino Unido.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#252423"
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]

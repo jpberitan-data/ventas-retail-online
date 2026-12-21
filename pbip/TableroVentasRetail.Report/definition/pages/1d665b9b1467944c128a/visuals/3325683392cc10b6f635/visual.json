@@ -23,7 +23,8 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt",
-                      "color": "#252423"
+                      "color": "#14563F",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]
@@ -34,7 +35,8 @@
                     "value": "El 20% de los clientes que más compra explica 77% de las ventas y 72% de los clientes volvió a comprar al menos una vez. Las cohortes captadas desde 2010 vuelven entre 21% y 51% por trimestre, contra 48% a 70% de la base que ya compraba en diciembre 2009.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#252423"
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]

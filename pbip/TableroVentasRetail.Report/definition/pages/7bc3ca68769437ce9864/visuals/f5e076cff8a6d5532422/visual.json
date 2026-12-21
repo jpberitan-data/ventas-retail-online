@@ -23,7 +23,8 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt",
-                      "color": "#252423"
+                      "color": "#14563F",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]
@@ -34,7 +35,8 @@
                     "value": "1.038 productos, 22% de los que tienen venta, hacen 80% de las ventas netas. La devolución general es 3,6%, pero dos pedidos gigantes devueltos enteros (80.995 Paper Craft Little Birdie y 74.215 frascos de cerámica) inflan las ventas brutas: por eso el ranking usa ventas netas.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#252423"
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]

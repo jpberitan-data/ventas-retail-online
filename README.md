@@ -12,19 +12,25 @@ El negocio no crece por sumar clientes ni pedidos, sino por ticket. De enero a n
 
 Y depende de una base chica: el 20% de los clientes que más compra explica el 77% de las ventas, y el 22% de los productos hace el 80% de las ventas netas.
 
-## Capturas
+## Vista previa
 
-> Las capturas se agregan en la carpeta `capturas/` cuando el tablero esté guardado como .pbix.
+![Página Resumen](capturas/vista-previa-resumen.png)
 
-<!-- ![Resumen](capturas/1-resumen.png) -->
-<!-- ![Clientes](capturas/2-clientes.png) -->
-<!-- ![Productos](capturas/3-productos.png) -->
+> Vista previa aproximada de la página Resumen, dibujada con los datos reales del tablero. No es una captura de Power BI; las capturas reales se suman al guardar el .pbix.
 
 ## Páginas
 
 1. **Resumen:** ventas netas, pedidos, ticket promedio, clientes con compra, crecimiento y estacionalidad.
 2. **Clientes:** concentración, segmentos RFM, clientes nuevos y recurrentes, y retención por cohorte trimestral.
 3. **Productos:** clases ABC, Pareto, top productos y devoluciones.
+
+## Diseño
+
+Los tableros comparten una misma identidad visual: franja superior verde con la firma, acentos dorados sobre los indicadores, fondo cálido y tipografía Roboto. Los colores de las series (verde, dorado y violeta) se eligieron para distinguirse también con daltonismo.
+
+- `tema/TemaJPBeritan.json`: tema de Power BI con la paleta, la tipografía y el estilo de tarjetas, tablas y ejes.
+- `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página y ajusta títulos y subtítulos.
+- Para que Power BI Desktop muestre Roboto, la fuente tiene que estar instalada en Windows (es gratuita en Google Fonts). Sin ella, Power BI usa su fuente por defecto.
 
 ## Fuente
 
@@ -95,9 +101,9 @@ Retención cohorte % = DIVIDE ( [Clientes activos], [Tamaño de cohorte] )
 | `pbip/` | Proyecto de Power BI en formato PBIP (modelo TMDL + informe PBIR) |
 | `scripts/clean.py` | De los Excel de UCI a los CSV |
 | `scripts/check.py` | Segundo cálculo independiente de las cifras clave |
-| `scripts/build_pbip.py` | Genera el proyecto `pbip` |
+| `scripts/build_pbip.py` | Genera el proyecto `pbip` (después se corre `aplicar_marca.py`) |
 | `docs/` | Modelo, todas las medidas DAX, valores para comprobar y diseño de cada página |
-| `tema/` | Tema de colores para Power BI |
+| `tema/` | Tema de Power BI (`TemaJPBeritan.json`) |
 | `GUIA-paso-a-paso.md` | Cómo abrirlo y actualizarlo |
 
 ## Cómo abrirlo
