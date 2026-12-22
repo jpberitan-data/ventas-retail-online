@@ -445,7 +445,8 @@ vis('pb', 'sub', 'card', 912, 16, 344, 56, roles={"Values": [FM('Período (texto
 for i, (k, meas, t) in enumerate([('e1', 'Efecto pedidos', 'Por menos pedidos'), ('e2', 'Efecto ticket', 'Por ticket más alto'), ('e3', 'Control puente', 'Control: total menos efectos (tiene que dar 0)')]):
     vis('pb', k, 'card', 24 + i * 310, 88, 294, 120, roles={"Values": [FM(meas)]}, title=t, z=i + 1)
 vis('pb', 'cascada', 'waterfallChart', 24, 224, 920, 480, roles={"Category": [FC('Efectos', 'Efecto')], "Y": [FM('Puente ventas')]},
-    title='De las ventas de enero a noviembre de 2010 a las de 2011', sort=(FC('Efectos', 'Efecto'), 'Ascending'), z=10)
+    title='De las ventas de enero a noviembre de 2010 a las de 2011', sort=(FC('Efectos', 'Efecto'), 'Ascending'), z=10,
+    objects={"sentimentColors": [{"properties": {"increaseFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#1E8463'"}}}}}, "decreaseFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#C25B4A'"}}}}}, "totalFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#BF8A30'"}}}}}}}]})
 textbox('pb', 'insight', 960, 88, 296, 616, [[('Cómo leerlo', H)], [('La primera barra son las ventas de enero a noviembre de 2010. La segunda resta los pedidos que faltaron, valuados al ticket de 2010. La tercera suma el ticket más alto sobre los pedidos de 2011. El total son las ventas de 2011.', TXTS)], [('', TXTS)], [('Los pedidos de menos restaron £ 319 mil; el ticket más alto sumó £ 577 mil.', TXTS)]], z=11)
 
 # Página 3 · El mismo tramo
