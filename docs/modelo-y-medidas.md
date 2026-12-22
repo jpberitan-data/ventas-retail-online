@@ -354,3 +354,104 @@ VAR Fin = CALCULATE ( MAX ( Pedidos[Fecha] ), REMOVEFILTERS () )
 RETURN
     "UCI Online Retail II · " & FORMAT ( Ini, "dd/mm/yyyy" ) & " al " & FORMAT ( Fin, "dd/mm/yyyy" )
 ```
+
+## Medidas de la historia (serie «Kilos y pesos»)
+
+Se sumaron para las páginas con título-conclusión.
+
+Dos tablas calculadas para las categorías:
+
+```dax
+Efectos = DATATABLE ( "Efecto", STRING, "Orden", INTEGER, { { "Ene-nov 2010", 1 }, { "Pedidos", 2 }, { "Ticket", 3 } } )
+Tramos = DATATABLE ( "Tramo", STRING, "Orden", INTEGER, { { "Dic 2010, mes completo", 1 }, { "Dic 2011, días 1 al 9", 2 }, { "Dic 2010, días 1 al 9", 3 } } )
+```
+
+Ordená `Efecto` y `Tramo` por `Orden`.
+
+**Ventas ene-nov 2010**
+
+```dax
+Ventas ene-nov 2010 =
+CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 1, 1 ), DATE ( 2010, 11, 30 ) ) )
+```
+
+**Ventas ene-nov 2011**
+
+```dax
+Ventas ene-nov 2011 =
+CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2011, 1, 1 ), DATE ( 2011, 11, 30 ) ) )
+```
+
+**Pedidos ene-nov 2010**
+
+```dax
+Pedidos ene-nov 2010 =
+CALCULATE ( [Pedidos], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 1, 1 ), DATE ( 2010, 11, 30 ) ) )
+```
+
+**Pedidos ene-nov 2011**
+
+```dax
+Pedidos ene-nov 2011 =
+CALCULATE ( [Pedidos], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2011, 1, 1 ), DATE ( 2011, 11, 30 ) ) )
+```
+
+**Efecto pedidos**
+
+```dax
+Efecto pedidos =
+( [Pedidos ene-nov 2011] - [Pedidos ene-nov 2010] ) * DIVIDE ( [Ventas ene-nov 2010], [Pedidos ene-nov 2010] )
+```
+
+**Efecto ticket**
+
+```dax
+Efecto ticket =
+[Pedidos ene-nov 2011] * ( DIVIDE ( [Ventas ene-nov 2011], [Pedidos ene-nov 2011] ) - DIVIDE ( [Ventas ene-nov 2010], [Pedidos ene-nov 2010] ) )
+```
+
+**Control puente**
+
+```dax
+Control puente =
+[Ventas ene-nov 2011] - [Ventas ene-nov 2010] - [Efecto pedidos] - [Efecto ticket]
+```
+
+**Puente ventas**
+
+```dax
+Puente ventas =
+SWITCH (
+    SELECTEDVALUE ( Efectos[Efecto] ),
+    "Ene-nov 2010", [Ventas ene-nov 2010],
+    "Pedidos", [Efecto pedidos],
+    "Ticket", [Efecto ticket]
+)
+```
+
+**Ventas tramo diciembre**
+
+```dax
+Ventas tramo diciembre =
+SWITCH (
+    SELECTEDVALUE ( Tramos[Tramo] ),
+    "Dic 2010, mes completo", CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 12, 1 ), DATE ( 2010, 12, 31 ) ) ),
+    "Dic 2011, días 1 al 9", CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2011, 12, 1 ), DATE ( 2011, 12, 9 ) ) ),
+    "Dic 2010, días 1 al 9", CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 12, 1 ), DATE ( 2010, 12, 9 ) ) )
+)
+```
+
+**Var dic contra mes completo %**
+
+```dax
+Var dic contra mes completo % =
+DIVIDE ( CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2011, 12, 1 ), DATE ( 2011, 12, 9 ) ) ), CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 12, 1 ), DATE ( 2010, 12, 31 ) ) ) ) - 1
+```
+
+**Var dic contra mismo tramo %**
+
+```dax
+Var dic contra mismo tramo % =
+DIVIDE ( CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2011, 12, 1 ), DATE ( 2011, 12, 9 ) ) ), CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 12, 1 ), DATE ( 2010, 12, 9 ) ) ) ) - 1
+```
+

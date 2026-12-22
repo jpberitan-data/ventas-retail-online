@@ -1,0 +1,27 @@
+table Tramos
+	lineageTag: f9a30f81-582a-4123-aaab-5e15da7cf9ce
+
+	column 'Tramo'
+		dataType: string
+		lineageTag: 77d385f3-e96b-4760-b9ce-d94abdf63a18
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tramo]
+		sortByColumn: 'Orden'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden'
+		dataType: int64
+		isHidden
+		lineageTag: 8c45b533-33d7-4a79-93e4-ade0ec190997
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tramos = calculated
+		mode: import
+		source = DATATABLE ( "Tramo", STRING, "Orden", INTEGER, { { "Dic 2010, mes completo", 1 }, { "Dic 2011, días 1 al 9", 2 }, { "Dic 2010, días 1 al 9", 3 } } )
+

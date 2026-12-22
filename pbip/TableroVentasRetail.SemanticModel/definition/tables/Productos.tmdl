@@ -1,9 +1,9 @@
 table Productos
-	lineageTag: d01f392b-4702-407a-a6c3-557c3e34d51d
+	lineageTag: 6937067d-3db3-4d96-83a2-6cff47b39246
 
 	column 'CodProducto'
 		dataType: string
-		lineageTag: 10b8c673-4a4b-41b1-b794-61e8e3f7d5e6
+		lineageTag: 10bef181-471f-40b9-9491-77145ada4e78
 		summarizeBy: none
 		sourceColumn: CodProducto
 
@@ -11,7 +11,7 @@ table Productos
 
 	column 'Producto'
 		dataType: string
-		lineageTag: 67e7b1d2-ead7-46fc-a3c4-036e603d6b96
+		lineageTag: 53db797a-7ba7-4c4e-a338-15e570194242
 		summarizeBy: none
 		sourceColumn: Producto
 
@@ -19,7 +19,7 @@ table Productos
 
 	column 'Descripcion'
 		dataType: string
-		lineageTag: 5e7e16e1-352b-463a-a4df-b29963f98a89
+		lineageTag: 4cd4bbde-66bd-4601-b313-0eba9a0fd4d7
 		summarizeBy: none
 		sourceColumn: Descripcion
 
@@ -27,7 +27,7 @@ table Productos
 
 	column 'ClaseABC'
 		dataType: string
-		lineageTag: 63dce9f5-901e-49ba-a349-b70687f2f795
+		lineageTag: 16381a64-b855-49a4-af89-559e65d5ecb7
 		summarizeBy: none
 		sourceColumn: ClaseABC
 
@@ -35,7 +35,7 @@ table Productos
 
 	column 'RankingVentas'
 		dataType: int64
-		lineageTag: 2070ba5c-b0fe-4d94-a9b2-185c57073fa2
+		lineageTag: be64d194-166b-4f18-baa6-e3d032b75fbb
 		summarizeBy: none
 		sourceColumn: RankingVentas
 
@@ -45,7 +45,7 @@ table Productos
 		dataType: double
 		isHidden
 		formatString: £#,0
-		lineageTag: 7217bd20-116e-404d-b92c-32f3eedfedb9
+		lineageTag: 9a343e16-2faf-41cf-8c79-954683c1c424
 		summarizeBy: none
 		sourceColumn: VentasBrutas
 
@@ -55,7 +55,7 @@ table Productos
 		dataType: double
 		isHidden
 		formatString: £#,0
-		lineageTag: 67ddc885-6e29-464d-a094-76653127a764
+		lineageTag: 38a9d032-ac68-4863-a9ea-baee6dea4475
 		summarizeBy: none
 		sourceColumn: VentasNetas
 

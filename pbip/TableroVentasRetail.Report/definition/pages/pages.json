@@ -2,6 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
   "pageOrder": [
     "ec6ef230f1828039ee79",
+    "f09883b57b33d3d33c39",
+    "b69466b536f8ce43b635",
     "1d665b9b1467944c128a",
     "7bc3ca68769437ce9864"
   ],

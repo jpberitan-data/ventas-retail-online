@@ -9,6 +9,8 @@ model Model
 annotation PBI_QueryOrder = ["CarpetaDatos", "Pedidos", "VentasProductoMes", "Clientes", "Productos", "Paises"]
 
 ref table Calendario
+ref table Efectos
+ref table Tramos
 ref table Pedidos
 ref table VentasProductoMes
 ref table Clientes

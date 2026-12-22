@@ -1,9 +1,9 @@
 table Clientes
-	lineageTag: a60082b1-55d5-4d6e-902e-74bebe72ba5d
+	lineageTag: 77b8e9cf-7261-4ef7-a332-8615314effc1
 
 	column 'CodCliente'
 		dataType: string
-		lineageTag: 79e1ec7f-9099-4ccd-a058-64cc687536a3
+		lineageTag: 6d978202-9f52-4026-84b8-a4ea1a2e4a4d
 		summarizeBy: none
 		sourceColumn: CodCliente
 
@@ -11,7 +11,7 @@ table Clientes
 
 	column 'Identificado'
 		dataType: boolean
-		lineageTag: 5a092402-9f97-4415-88d4-abc14db01c4a
+		lineageTag: cea3cde3-d7ce-4c99-b077-67ed5a55b0ff
 		summarizeBy: none
 		sourceColumn: Identificado
 
@@ -20,7 +20,7 @@ table Clientes
 	column 'Pais'
 		dataType: string
 		isHidden
-		lineageTag: 39eb2e1b-57c1-46d6-b0df-777d80e5f2d6
+		lineageTag: a0629670-7116-46ea-812a-ea7f2c224374
 		summarizeBy: none
 		sourceColumn: Pais
 
@@ -29,7 +29,7 @@ table Clientes
 	column 'PrimeraCompra'
 		dataType: dateTime
 		formatString: Short Date
-		lineageTag: a1afc0d8-1b79-4f6d-bc4c-808c730fd37d
+		lineageTag: b6071f38-41eb-4227-a1db-c1a835188a20
 		summarizeBy: none
 		sourceColumn: PrimeraCompra
 
@@ -38,7 +38,7 @@ table Clientes
 	column 'UltimaCompra'
 		dataType: dateTime
 		formatString: Short Date
-		lineageTag: d7ca074c-2203-4044-8c98-6dcf4e4d1f41
+		lineageTag: 84cc6906-a1bd-4cc4-9b6b-12b54078ca69
 		summarizeBy: none
 		sourceColumn: UltimaCompra
 
@@ -46,7 +46,7 @@ table Clientes
 
 	column 'Cohorte'
 		dataType: string
-		lineageTag: cab5b62c-ad2c-44a1-b29f-f6885950a289
+		lineageTag: d19e9a3a-2f61-4c04-9caf-930641c8f9d7
 		summarizeBy: none
 		sourceColumn: Cohorte
 		sortByColumn: 'CohorteOrden'
@@ -56,7 +56,7 @@ table Clientes
 	column 'CohorteOrden'
 		dataType: int64
 		isHidden
-		lineageTag: 4e5f8d0b-1814-4b4c-a7b1-5338ca633444
+		lineageTag: d53356a0-e483-4d8e-b76c-9b9de774b07b
 		summarizeBy: none
 		sourceColumn: CohorteOrden
 
@@ -64,7 +64,7 @@ table Clientes
 
 	column 'Pedidos'
 		dataType: int64
-		lineageTag: 08bb003e-0b68-4716-ad0e-c18a4662f7d5
+		lineageTag: 22355e68-d438-461a-a704-8d77db8238aa
 		summarizeBy: none
 		sourceColumn: Pedidos
 
@@ -73,7 +73,7 @@ table Clientes
 	column 'VentasBrutas'
 		dataType: double
 		formatString: £#,0
-		lineageTag: 43f171f7-19ef-4769-be1b-cebb2c3156e7
+		lineageTag: c7d4859c-04a4-4e7b-b159-1e00afdfe486
 		summarizeBy: none
 		sourceColumn: VentasBrutas
 
@@ -81,7 +81,7 @@ table Clientes
 
 	column 'RecenciaDias'
 		dataType: int64
-		lineageTag: 94922a46-2624-45b8-a392-aab5397fa705
+		lineageTag: babf7ca1-1d2e-407c-a65f-1051fbd5a14b
 		summarizeBy: none
 		sourceColumn: RecenciaDias
 
@@ -89,7 +89,7 @@ table Clientes
 
 	column 'R'
 		dataType: int64
-		lineageTag: 08eac5c6-8808-4ce8-8ae7-6ca2330624ee
+		lineageTag: d07e64a1-f3fb-46e8-9f99-8304dec4aacd
 		summarizeBy: none
 		sourceColumn: R
 
@@ -97,7 +97,7 @@ table Clientes
 
 	column 'F'
 		dataType: int64
-		lineageTag: d6f98c80-0269-4d8e-b135-f47ed4de06d8
+		lineageTag: 4a5cc30d-0b4d-41d7-973f-93c9a94cf910
 		summarizeBy: none
 		sourceColumn: F
 
@@ -105,7 +105,7 @@ table Clientes
 
 	column 'M'
 		dataType: int64
-		lineageTag: 34ee6b22-fbeb-4c2d-8fbc-494f615d8fd3
+		lineageTag: c32c427e-132b-4ce3-81a2-98bc2a801100
 		summarizeBy: none
 		sourceColumn: M
 
@@ -113,7 +113,7 @@ table Clientes
 
 	column 'RFM'
 		dataType: string
-		lineageTag: 2c4dda7e-2d61-448b-b563-8f79f81400dd
+		lineageTag: fdd77afa-aad7-4b7b-8fd2-86bfdcfb6f14
 		summarizeBy: none
 		sourceColumn: RFM
 
@@ -121,7 +121,7 @@ table Clientes
 
 	column 'Segmento'
 		dataType: string
-		lineageTag: 9970589f-8b31-4f32-8e8b-ee1dc7ba25fb
+		lineageTag: 8a85ab6a-fbef-4c26-9781-3ca5392b8d2d
 		summarizeBy: none
 		sourceColumn: Segmento
 		sortByColumn: 'SegmentoOrden'
@@ -131,7 +131,7 @@ table Clientes
 	column 'SegmentoOrden'
 		dataType: int64
 		isHidden
-		lineageTag: e0ede93a-d67e-4cbd-a901-c7971b2a95bc
+		lineageTag: c3250a4e-5061-411e-bed0-0908fc0a626c
 		summarizeBy: none
 		sourceColumn: SegmentoOrden
 
@@ -139,7 +139,7 @@ table Clientes
 
 	column 'Top20'
 		dataType: boolean
-		lineageTag: bcf3b98c-a640-4329-9d45-c4fd8ab6f181
+		lineageTag: 1da9f911-7333-453c-8307-3729f005d65f
 		summarizeBy: none
 		sourceColumn: Top20
 

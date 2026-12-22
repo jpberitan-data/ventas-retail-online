@@ -1,12 +1,12 @@
 table Calendario
 	dataCategory: Time
-	lineageTag: 4573c447-45e9-4ee1-9ce6-1e8740e1dc8e
+	lineageTag: 00ed233f-c03c-4523-a8df-338642c5a5d2
 
 	column 'Date'
 		dataType: dateTime
 		isKey
 		formatString: Short Date
-		lineageTag: 4c2a59d8-e2fd-4323-8dc6-f0b3145fbfcd
+		lineageTag: 7e74e8ab-6a7c-481c-836a-923ae83e5242
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Date]
@@ -16,7 +16,7 @@ table Calendario
 	column 'InicioMes'
 		dataType: dateTime
 		formatString: mmm yyyy
-		lineageTag: 0a1e4bda-085e-4df3-8680-123d897cb28c
+		lineageTag: dc1d80af-559d-4f3a-b722-f0963768eb01
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [InicioMes]
@@ -26,7 +26,7 @@ table Calendario
 	column 'Año'
 		dataType: int64
 		formatString: 0
-		lineageTag: fa40b56f-6d5c-44f1-80e6-39c250411e96
+		lineageTag: 72629c2c-f4d8-4e49-ac0a-d4cc03ee3df0
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Año]
@@ -36,7 +36,7 @@ table Calendario
 	column 'MesNum'
 		dataType: int64
 		isHidden
-		lineageTag: 95d31a06-a2a0-4b05-95ac-be57cf174e74
+		lineageTag: dd4d866c-5a3e-4013-a0e6-3b0cc4cdec51
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [MesNum]
@@ -45,7 +45,7 @@ table Calendario
 
 	column 'Mes'
 		dataType: string
-		lineageTag: d2fd09d3-41cb-4643-8ae8-3724548be906
+		lineageTag: 10878f08-fa87-47d0-a808-dca827e2819e
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Mes]
@@ -55,7 +55,7 @@ table Calendario
 
 	column 'Trimestre'
 		dataType: string
-		lineageTag: 625b78a3-0557-4e04-83ff-f651f7820af7
+		lineageTag: c341f342-b757-4803-b99a-9f897a5ec9e1
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Trimestre]
@@ -65,7 +65,7 @@ table Calendario
 	column 'AñoMesNum'
 		dataType: int64
 		isHidden
-		lineageTag: cbaa5c47-3010-4449-a869-08ea5b9f8d23
+		lineageTag: dfb7a6d8-8cea-4976-b2b4-e83fe3930925
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [AñoMesNum]

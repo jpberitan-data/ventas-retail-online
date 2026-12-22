@@ -1,0 +1,27 @@
+table Efectos
+	lineageTag: 65be0a30-8eda-4eb1-8c6d-81ec5b2d6ac0
+
+	column 'Efecto'
+		dataType: string
+		lineageTag: 35c5e58d-94af-489d-81a5-54c1608f62fb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Efecto]
+		sortByColumn: 'Orden'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden'
+		dataType: int64
+		isHidden
+		lineageTag: 68a6dac0-bc23-4d1e-a3ac-57e6200e16d0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Efectos = calculated
+		mode: import
+		source = DATATABLE ( "Efecto", STRING, "Orden", INTEGER, { { "Ene-nov 2010", 1 }, { "Pedidos", 2 }, { "Ticket", 3 } } )
+

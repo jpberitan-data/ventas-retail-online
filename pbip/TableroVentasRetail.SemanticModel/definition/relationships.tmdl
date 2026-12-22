@@ -1,20 +1,20 @@
-relationship 71ae38e1-33ee-47a6-9c14-03efac678b19
+relationship bd302b6b-0326-4ec1-86e6-5cdeac094b52
 	fromColumn: Pedidos.Fecha
 	toColumn: Calendario.Date
 
-relationship a9efada8-8826-4189-9a79-2eb62528a74b
+relationship 11205ef7-5abb-42d2-9efd-7c18edad62a3
 	fromColumn: Pedidos.CodCliente
 	toColumn: Clientes.CodCliente
 
-relationship 28557476-f7b5-4a43-becc-2ecf67f27b73
+relationship 4200dd3b-4fb0-4187-8a8f-313b1785e518
 	fromColumn: Pedidos.Pais
 	toColumn: Paises.Pais
 
-relationship a69ddf01-3c04-47c9-845a-64e3a0e867cb
+relationship 7f8b9737-2800-4c33-a718-a5d6708d9593
 	fromColumn: VentasProductoMes.Mes
 	toColumn: Calendario.Date
 
-relationship 45e458a4-ae06-4d04-b690-086fd1df6ead
+relationship 74ca6c94-ebd4-4a6b-b0a0-0218b9667b6b
 	fromColumn: VentasProductoMes.CodProducto
 	toColumn: Productos.CodProducto
 

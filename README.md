@@ -20,9 +20,13 @@ Y depende de una base chica: el 20% de los clientes que más compra explica el 7
 
 ## Páginas
 
-1. **Resumen:** ventas netas, pedidos, ticket promedio, clientes con compra, crecimiento y estacionalidad.
-2. **Clientes:** concentración, segmentos RFM, clientes nuevos y recurrentes, y retención por cohorte trimestral.
-3. **Productos:** clases ABC, Pareto, top productos y devoluciones.
+Cada página tiene como título su conclusión, para que el tablero se lea como una historia.
+
+1. **Vendió más con menos pedidos:** ventas netas, pedidos, ticket promedio, clientes y estacionalidad.
+2. **Lo hizo el ticket, no los pedidos:** cascada de enero a noviembre, con el efecto de los pedidos y el del ticket, y un control que tiene que dar 0.
+3. **El diciembre que parecía caer 21%:** diciembre 2011 (9 días) contra el mes completo y contra el mismo tramo de 2010.
+4. **Uno de cada cinco clientes hace el 77%:** concentración, segmentos RFM, clientes nuevos y recurrentes, y retención por cohorte.
+5. **Pocos productos explican casi todo:** clases ABC, Pareto, top productos y devoluciones.
 
 ## Diseño
 
@@ -32,6 +36,19 @@ Los tableros comparten una misma identidad visual: franja superior verde con mi 
 - `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página (con el logo de `tema/logo-jb-dorado.png`) y ajusta títulos y subtítulos.
 - Debajo de cada tarjeta del Resumen va la variación de enero a noviembre 2011 contra el mismo período de 2010, en verde si sube y en rojo ladrillo si baja (medidas `Delta … (texto)` y `Delta … (color)`).
 - Para que Power BI Desktop muestre Roboto, la fuente tiene que estar instalada en Windows (es gratuita en Google Fonts). Sin ella, Power BI usa su fuente por defecto.
+
+## Parte de la serie «Kilos y pesos» (capítulo 4)
+
+Seis tableros con datos públicos que desarman totales que parecen simples: ¿se vendió más, o se vendió más caro?
+
+| Capítulo | Tablero | Pregunta |
+|---|---|---|
+| 1 | [Exportaciones de carne](https://github.com/jpberitan-data/exportaciones-carne-uruguay) | ¿El récord de 2025 fue de toneladas o de precio? |
+| 2 | [Inflación de alimentos](https://github.com/jpberitan-data/inflacion-alimentos-uruguay) | ¿Qué empuja la inflación, y por qué la carne? |
+| 3 | [Del puerto al súper](https://github.com/jpberitan-data/del-puerto-al-super) | Si afuera pagan más por la carne, ¿acá la pagamos más cara? |
+| 4 | [Ventas de un comercio online](https://github.com/jpberitan-data/ventas-retail-online) | ¿Creció por más pedidos o por más ticket? |
+| 5 | [Concentración de compradores](https://github.com/jpberitan-data/concentracion-de-compradores) | ¿Cuánto se depende de los clientes más grandes? |
+| 6 | [Plantilla de precio, volumen y mezcla](https://github.com/jpberitan-data/plantilla-precio-volumen-mezcla) | ¿Cómo desarmar cualquier total en tres efectos? |
 
 ## Fuente
 

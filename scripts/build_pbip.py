@@ -38,7 +38,7 @@ def wj(path, obj):
 wj(f'{SM}/definition.pbism', {"$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json", "version": "4.0", "settings": {}})
 wj(f'{SM}/.platform', {"$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json", "metadata": {"type": "SemanticModel", "displayName": NAME}, "config": {"version": "2.0", "logicalId": g()}})
 w(f'{SM}/definition/database.tmdl', 'database\n\tcompatibilityLevel: 1567\n\n')
-tablas = ['Calendario', 'Pedidos', 'VentasProductoMes', 'Clientes', 'Productos', 'Paises', 'Medidas']
+tablas = ['Calendario', 'Efectos', 'Tramos', 'Pedidos', 'VentasProductoMes', 'Clientes', 'Productos', 'Paises', 'Medidas']
 consultas = ['CarpetaDatos', 'Pedidos', 'VentasProductoMes', 'Clientes', 'Productos', 'Paises']
 w(f'{SM}/definition/model.tmdl', 'model Model\n\tculture: es-ES\n\tdefaultPowerBIDataSourceVersion: powerBI_V3\n\tsourceQueryCulture: es-UY\n\tdataAccessOptions\n\t\tlegacyRedirects\n\t\treturnErrorValuesAsNull\n\n'
   + 'annotation PBI_QueryOrder = ' + json.dumps(consultas) + '\n\n'
@@ -128,6 +128,15 @@ body += col('Trimestre', 'string', '[Trimestre]', calc=True)
 body += col('AñoMesNum', 'int64', '[AñoMesNum]', calc=True, hidden=True)
 body += "\tpartition Calendario = calculated\n\t\tmode: import\n\t\tsource =\n" + ''.join(f'\t\t\t\t{l}\n' for l in cal_src.split('\n')) + '\n'
 w(f'{SM}/definition/tables/Calendario.tmdl', f"table Calendario\n\tdataCategory: Time\n\tlineageTag: {g()}\n\n" + body)
+
+# Tablas desconectadas para la historia: categorías de la cascada y de la comparación de diciembre
+def cat_table(nombre, campo, filas):
+    body = col(campo, 'string', f'[{campo}]', calc=True, sortby='Orden') + col('Orden', 'int64', '[Orden]', calc=True, hidden=True)
+    datos = ', '.join('{ "%s", %d }' % (t, i + 1) for i, t in enumerate(filas))
+    body += f'\tpartition {nombre} = calculated\n\t\tmode: import\n\t\tsource = DATATABLE ( "{campo}", STRING, "Orden", INTEGER, {{ {datos} }} )\n\n'
+    w(f'{SM}/definition/tables/{nombre}.tmdl', f"table {nombre}\n\tlineageTag: {g()}\n\n" + body)
+cat_table('Efectos', 'Efecto', ['Ene-nov 2010', 'Pedidos', 'Ticket'])
+cat_table('Tramos', 'Tramo', ['Dic 2010, mes completo', 'Dic 2011, días 1 al 9', 'Dic 2010, días 1 al 9'])
 
 # ------------------------------------------------------------------ medidas
 M = []  # (nombre, carpeta, formato, dax, descripción)
@@ -224,6 +233,32 @@ RETURN
     IF ( NOT ISBLANK ( V ), DIVIDE ( SUMX ( FILTER ( T, [@v] >= V ), [@v] ), Tot ) )''',
   'Parte acumulada de las ventas netas hasta este producto, ordenando de mayor a menor.')
 # Textos
+# Historia: puente de pedidos y ticket (enero a noviembre, 2011 contra 2010)
+def tramo(expr, a, m1=1, d1=1, m2=11, d2=30):
+    return f'CALCULATE ( {expr}, REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( {a}, {m1}, {d1} ), DATE ( {a}, {m2}, {d2} ) ) )'
+m('Ventas ene-nov 2010', 'Historia', GBP, tramo('[Ventas brutas]', 2010))
+m('Ventas ene-nov 2011', 'Historia', GBP, tramo('[Ventas brutas]', 2011))
+m('Pedidos ene-nov 2010', 'Historia', N0, tramo('[Pedidos]', 2010))
+m('Pedidos ene-nov 2011', 'Historia', N0, tramo('[Pedidos]', 2011))
+m('Efecto pedidos', 'Historia', '+£#,0;-£#,0', '( [Pedidos ene-nov 2011] - [Pedidos ene-nov 2010] ) * DIVIDE ( [Ventas ene-nov 2010], [Pedidos ene-nov 2010] )', 'Pedidos de más o de menos, valuados al ticket de 2010.')
+m('Efecto ticket', 'Historia', '+£#,0;-£#,0', '[Pedidos ene-nov 2011] * ( DIVIDE ( [Ventas ene-nov 2011], [Pedidos ene-nov 2011] ) - DIVIDE ( [Ventas ene-nov 2010], [Pedidos ene-nov 2010] ) )', 'Cambio de ticket aplicado a los pedidos de 2011.')
+m('Control puente', 'Historia', '#,0.00', '[Ventas ene-nov 2011] - [Ventas ene-nov 2010] - [Efecto pedidos] - [Efecto ticket]', 'Tiene que dar 0.')
+m('Puente ventas', 'Historia', GBP, '''
+SWITCH (
+    SELECTEDVALUE ( Efectos[Efecto] ),
+    "Ene-nov 2010", [Ventas ene-nov 2010],
+    "Pedidos", [Efecto pedidos],
+    "Ticket", [Efecto ticket]
+)''', 'Valores de la cascada: ventas 2010 más los dos efectos dan las ventas 2011.')
+m('Ventas tramo diciembre', 'Historia', GBP, f'''
+SWITCH (
+    SELECTEDVALUE ( Tramos[Tramo] ),
+    "Dic 2010, mes completo", {tramo('[Ventas brutas]', 2010, 12, 1, 12, 31)},
+    "Dic 2011, días 1 al 9", {tramo('[Ventas brutas]', 2011, 12, 1, 12, 9)},
+    "Dic 2010, días 1 al 9", {tramo('[Ventas brutas]', 2010, 12, 1, 12, 9)}
+)''', 'Diciembre 2011 tiene datos hasta el día 9: se compara contra el mes completo y contra el mismo tramo de 2010.')
+m('Var dic contra mes completo %', 'Historia', '+0.0%;-0.0%', f"DIVIDE ( {tramo('[Ventas brutas]', 2011, 12, 1, 12, 9)}, {tramo('[Ventas brutas]', 2010, 12, 1, 12, 31)} ) - 1")
+m('Var dic contra mismo tramo %', 'Historia', '+0.0%;-0.0%', f"DIVIDE ( {tramo('[Ventas brutas]', 2011, 12, 1, 12, 9)}, {tramo('[Ventas brutas]', 2010, 12, 1, 12, 9)} ) - 1")
 m('Período (texto)', 'Textos', '', '''
 VAR Ini = CALCULATE ( MIN ( Pedidos[Fecha] ), REMOVEFILTERS () )
 VAR Fin = CALCULATE ( MAX ( Pedidos[Fecha] ), REMOVEFILTERS () )
@@ -341,17 +376,19 @@ def textbox(page, key, x, y, wd, ht, runs, z=0):
 B = {"fontWeight": "bold", "fontSize": "20pt", "color": "#252423"}
 H = {"fontWeight": "bold", "fontSize": "12pt", "color": "#252423"}
 TXTS = {"fontSize": "11pt", "color": "#252423"}
-pages = [('p1', 'Resumen'), ('p2', 'Clientes'), ('p3', 'Productos')]
+pages = [('p1', '1 · Vender más con menos'), ('pb', '2 · Pedidos y ticket'), ('pd', '3 · El mismo tramo'), ('p2', '4 · Clientes'), ('p3', '5 · Productos')]
 for pid, disp in pages:
     wj(f'{RP}/definition/pages/{hx(pid)}/page.json', {"$schema": f"{S}/definition/page/1.0.0/schema.json", "name": hx(pid), "displayName": disp, "displayOption": "FitToPage", "height": 720, "width": 1280})
 wj(f'{RP}/definition/pages/pages.json', {"$schema": f"{S}/definition/pagesMetadata/1.0.0/schema.json", "pageOrder": [hx(p) for p, _ in pages], "activePageName": hx('p1')})
 
-INS = met.get('textos', {})
+INS = dict(met.get('textos', {}))
+INS['p1'] = ('De enero a noviembre de 2011 vendió 3,0% más que en 2010 con 3,7% menos pedidos: el ticket pasó de £ 476 a £ 509. '
+             'Creció por el tamaño de cada compra, no por la cantidad de pedidos. Ojo con diciembre: 2011 llega solo al día 9.')
 sub_obj = {"labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "10D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#605E5C'"}}}}}}}],
            "categoryLabels": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}]}
 
 # Página 1 · Resumen
-textbox('p1', 'titulo', 24, 12, 880, 64, [[('Ventas de un comercio online del Reino Unido', B)]])
+textbox('p1', 'titulo', 24, 12, 880, 64, [[('Vendió más con menos pedidos', B)]])
 vis('p1', 'sub', 'card', 912, 16, 344, 56, roles={"Values": [FM('Período (texto)')]}, objects=sub_obj)
 cards = [('k1', 'Ventas netas', 'Ventas netas'), ('k2', 'Pedidos', 'Pedidos'), ('k3', 'Ticket promedio', 'Ticket promedio'),
          ('k4', 'Clientes activos', 'Clientes con compra'), ('k5', 'Var ene-nov 2011 vs 2010 %', 'Crecimiento 2011 (ene-nov)')]
@@ -367,7 +404,7 @@ vis('p1', 'pais', 'clusteredBarChart', 860, 216, 396, 300,
 textbox('p1', 'insight', 860, 532, 396, 172, [[('Lo que muestran los datos', H)], [(INS.get('p1', '(se completa con los datos)'), TXTS)]], z=12)
 
 # Página 2 · Clientes
-textbox('p2', 'titulo', 24, 12, 1232, 64, [[('Clientes: quién compra, quién vuelve y quién se va', B)]])
+textbox('p2', 'titulo', 24, 12, 1232, 64, [[('Uno de cada cinco clientes hace el 77%', B)]])
 cards2 = [('k1', '% ventas top 20% clientes', 'Ventas del 20% de clientes que más compra'),
           ('k2', '% clientes con una sola compra', 'Clientes con una sola compra'),
           ('k3', 'Pedidos por cliente', 'Pedidos por cliente'),
@@ -386,7 +423,7 @@ vis('p2', 'nuevos', 'columnChart', 24, 532, 820, 172,
 textbox('p2', 'insight', 860, 532, 396, 172, [[('Lo que muestran los datos', H)], [(INS.get('p2', '(se completa con los datos)'), TXTS)]], z=13)
 
 # Página 3 · Productos
-textbox('p3', 'titulo', 24, 12, 1232, 64, [[('Productos: pocos explican casi todo', B)]])
+textbox('p3', 'titulo', 24, 12, 1232, 64, [[('Pocos productos explican casi todo', B)]])
 cards3 = [('k1', 'Productos con venta', 'Productos con venta'), ('k2', 'Tasa de devolución %', 'Tasa de devolución'),
           ('k3', 'Devoluciones', 'Importe devuelto')]
 for i, (k, meas, t) in enumerate(cards3):
@@ -401,6 +438,24 @@ vis('p3', 'tabla', 'tableEx', 640, 88, 616, 444,
     roles={"Values": [FC('Productos', 'Producto'), FM('Ventas netas producto'), FM('Unidades producto'), FM('Tasa de devolución producto %'), FM('Pareto % acumulado')]},
     title='Top productos por ventas netas, con devoluciones y Pareto', sort=(FM('Ventas netas producto'), 'Descending'), z=12)
 textbox('p3', 'insight', 640, 548, 616, 156, [[('Lo que muestran los datos', H)], [(INS.get('p3', '(se completa con los datos)'), TXTS)]], z=13)
+
+# Página 2 · Puente de pedidos y ticket
+textbox('pb', 'titulo', 24, 12, 880, 64, [[('Lo hizo el ticket, no los pedidos', B)]])
+vis('pb', 'sub', 'card', 912, 16, 344, 56, roles={"Values": [FM('Período (texto)')]}, objects=sub_obj)
+for i, (k, meas, t) in enumerate([('e1', 'Efecto pedidos', 'Por menos pedidos'), ('e2', 'Efecto ticket', 'Por ticket más alto'), ('e3', 'Control puente', 'Control: total menos efectos (tiene que dar 0)')]):
+    vis('pb', k, 'card', 24 + i * 310, 88, 294, 120, roles={"Values": [FM(meas)]}, title=t, z=i + 1)
+vis('pb', 'cascada', 'waterfallChart', 24, 224, 920, 480, roles={"Category": [FC('Efectos', 'Efecto')], "Y": [FM('Puente ventas')]},
+    title='De las ventas de enero a noviembre de 2010 a las de 2011', sort=(FC('Efectos', 'Efecto'), 'Ascending'), z=10)
+textbox('pb', 'insight', 960, 88, 296, 616, [[('Cómo leerlo', H)], [('La primera barra son las ventas de enero a noviembre de 2010. La segunda resta los pedidos que faltaron, valuados al ticket de 2010. La tercera suma el ticket más alto sobre los pedidos de 2011. El total son las ventas de 2011.', TXTS)], [('', TXTS)], [('Los pedidos de menos restaron £ 319 mil; el ticket más alto sumó £ 577 mil.', TXTS)]], z=11)
+
+# Página 3 · El mismo tramo
+textbox('pd', 'titulo', 24, 12, 880, 64, [[('El diciembre que parecía caer 21%', B)]])
+vis('pd', 'sub', 'card', 912, 16, 344, 56, roles={"Values": [FM('Período (texto)')]}, objects=sub_obj)
+vis('pd', 'k1', 'card', 24, 88, 450, 120, roles={"Values": [FM('Var dic contra mes completo %')]}, title='Diciembre 2011 contra diciembre 2010 completo', z=1)
+vis('pd', 'k2', 'card', 490, 88, 450, 120, roles={"Values": [FM('Var dic contra mismo tramo %')]}, title='Diciembre 2011 contra los mismos 9 días de 2010', z=2)
+vis('pd', 'barras', 'clusteredColumnChart', 24, 224, 920, 480, roles={"Category": [FC('Tramos', 'Tramo')], "Y": [FM('Ventas tramo diciembre')]},
+    title='Ventas brutas de diciembre, según el tramo que se compara', sort=(FC('Tramos', 'Tramo'), 'Ascending'), z=3)
+textbox('pd', 'insight', 960, 88, 296, 616, [[('Lo que muestran los datos', H)], [('Los datos terminan el 9 de diciembre de 2011. Contra el mes completo de 2010, diciembre cae 21%. Contra los mismos 9 días, crece 51%.', TXTS)], [('', TXTS)], [('Antes de comparar dos períodos: ¿están cerrados?, ¿tienen los mismos días?, si uno está abierto, ¿lo comparo contra el mismo tramo del otro?', TXTS)]], z=4)
 
 wj(f'{OUT}/{NAME}.pbip', {"$schema": "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json", "version": "1.0", "artifacts": [{"report": {"path": f"{NAME}.Report"}}], "settings": {"enableAutoRecovery": True}})
 w(f'{OUT}/.gitignore', '**/.pbi/localSettings.json\n**/.pbi/cache.abf\n')

@@ -1,9 +1,9 @@
 table Pedidos
-	lineageTag: 3148a279-719a-4d23-a51b-04f0d555e06d
+	lineageTag: 870b0a17-3a1c-4bec-bbd2-9ca65c1d3880
 
 	column 'Factura'
 		dataType: string
-		lineageTag: a10a919c-1b8d-4072-9f74-aa9f2f691ed7
+		lineageTag: 64b026e6-776f-4c85-b343-1d21cf40d357
 		summarizeBy: none
 		sourceColumn: Factura
 
@@ -13,7 +13,7 @@ table Pedidos
 		dataType: dateTime
 		isHidden
 		formatString: Short Date
-		lineageTag: 42d12b11-df9a-493b-9a3f-1c63fbf492df
+		lineageTag: afaf0c8e-a0f0-4737-ae0b-ea925ef09a90
 		summarizeBy: none
 		sourceColumn: Fecha
 
@@ -22,7 +22,7 @@ table Pedidos
 	column 'CodCliente'
 		dataType: string
 		isHidden
-		lineageTag: 63941865-f233-43c6-acd8-d1e48accb623
+		lineageTag: 0110929d-10e1-4744-af2a-050fc91a4484
 		summarizeBy: none
 		sourceColumn: CodCliente
 
@@ -31,7 +31,7 @@ table Pedidos
 	column 'Pais'
 		dataType: string
 		isHidden
-		lineageTag: ba40a2cb-57d0-4504-b133-4646059cbbfe
+		lineageTag: 65c63193-ea6b-4a5a-9531-fe41a87c1b5f
 		summarizeBy: none
 		sourceColumn: Pais
 
@@ -39,7 +39,7 @@ table Pedidos
 
 	column 'Tipo'
 		dataType: string
-		lineageTag: ab5b099a-f0b9-42ec-a9b5-087d34b705d7
+		lineageTag: 3a3c8b92-c4c0-41d2-9b70-3b6b60b06b82
 		summarizeBy: none
 		sourceColumn: Tipo
 
@@ -48,7 +48,7 @@ table Pedidos
 	column 'Lineas'
 		dataType: int64
 		isHidden
-		lineageTag: 10f3c870-92d0-4c8f-b45d-4d399992423e
+		lineageTag: 632d5228-c91e-4505-ab3a-5a29296e236b
 		summarizeBy: none
 		sourceColumn: Lineas
 
@@ -57,7 +57,7 @@ table Pedidos
 	column 'Unidades'
 		dataType: int64
 		isHidden
-		lineageTag: 7d8dd46e-5ecf-4cf1-8bc7-1854bc3214c5
+		lineageTag: 91c2678f-1dba-434c-903e-702c086c8807
 		summarizeBy: none
 		sourceColumn: Unidades
 
@@ -67,7 +67,7 @@ table Pedidos
 		dataType: double
 		isHidden
 		formatString: £#,0
-		lineageTag: c6d5d7a9-5a2e-4cb4-b01b-5bbf8afb38cc
+		lineageTag: 240b6367-7812-443f-92fb-28bc3207baed
 		summarizeBy: none
 		sourceColumn: Importe
 
@@ -75,7 +75,7 @@ table Pedidos
 
 	column 'TrimDesdeAlta'
 		dataType: int64
-		lineageTag: 4523213d-06be-435b-b68d-1138e1a692da
+		lineageTag: 56104bc2-e9d4-4e9f-bf1d-27b86d20c60e
 		summarizeBy: none
 		sourceColumn: TrimDesdeAlta
 

@@ -1,50 +1,50 @@
 table Medidas
-	lineageTag: 4645ca0b-a426-4e54-ac64-a43e008b1220
+	lineageTag: 3f39882b-274d-4501-a88b-9fed9b3cfb63
 
 	/// Importe de las facturas de venta (cantidad × precio, libras esterlinas). Sin envíos, comisiones ni ajustes.
 	measure 'Ventas brutas' = CALCULATE ( SUM ( Pedidos[Importe] ), Pedidos[Tipo] = "Venta" )
 		formatString: £#,0
 		displayFolder: Ventas
-		lineageTag: bcd48f26-20a2-4e50-a5c6-5d2aab9f803c
+		lineageTag: 0abe9063-03c3-4b36-ae45-a74fe7ba5e53
 
 	/// Importe de las facturas de devolución (las que empiezan con C), en positivo.
 	measure 'Devoluciones' = - CALCULATE ( SUM ( Pedidos[Importe] ), Pedidos[Tipo] = "Devolución" )
 		formatString: £#,0
 		displayFolder: Ventas
-		lineageTag: c760a007-d30d-45ea-ba9e-7f5ae85da46b
+		lineageTag: 722f2f57-c52f-42e0-b674-e5b9f56da94e
 
 	measure 'Ventas netas' = [Ventas brutas] - [Devoluciones]
 		formatString: £#,0
 		displayFolder: Ventas
-		lineageTag: 3ef0f5ed-889d-4222-b0f1-94af38bc1ef7
+		lineageTag: ca2c92e8-239e-4299-8031-eb4265113b3a
 
 	/// Devoluciones sobre ventas brutas del mismo período.
 	measure 'Tasa de devolución %' = DIVIDE ( [Devoluciones], [Ventas brutas] )
 		formatString: 0.0%
 		displayFolder: Ventas
-		lineageTag: 3a4449bf-b914-465c-b92d-e2f72cd967c0
+		lineageTag: 722ea823-ef58-4fe1-a786-2a48d7f15476
 
 	/// Cantidad de facturas de venta.
 	measure 'Pedidos' = CALCULATE ( COUNTROWS ( Pedidos ), Pedidos[Tipo] = "Venta" )
 		formatString: #,0
 		displayFolder: Ventas
-		lineageTag: 20f2c396-b6b3-4ef8-ae99-24143db4a260
+		lineageTag: 7080e191-c3d1-4d93-a4a3-628e8e2beab6
 
 	/// Ventas brutas por pedido.
 	measure 'Ticket promedio' = DIVIDE ( [Ventas brutas], [Pedidos] )
 		formatString: £#,0.00
 		displayFolder: Ventas
-		lineageTag: b0d37147-b37d-44b9-a292-5010271fd5e2
+		lineageTag: 586701c0-2721-4cbd-811c-565cca1684e2
 
 	measure 'Unidades vendidas' = CALCULATE ( SUM ( Pedidos[Unidades] ), Pedidos[Tipo] = "Venta" )
 		formatString: #,0
 		displayFolder: Ventas
-		lineageTag: caad2517-d3f0-43b0-9383-a0ea367da76c
+		lineageTag: 6a20f148-bbd6-4987-b82d-bb6834531b16
 
 	measure 'Ventas año anterior' = CALCULATE ( [Ventas brutas], SAMEPERIODLASTYEAR ( Calendario[Date] ) )
 		formatString: £#,0
 		displayFolder: Ventas
-		lineageTag: 439e09d6-64c3-47d1-a28d-9f6280a86e4e
+		lineageTag: 3da5d5fa-e05e-4fbc-905f-0631119e892f
 
 	/// Contra el mismo período del año anterior. Diciembre 2011 está incompleto (termina el 9).
 	measure 'Var interanual %' =
@@ -53,7 +53,7 @@ table Medidas
 			    IF ( NOT ISBLANK ( Ant ), DIVIDE ( [Ventas brutas] - Ant, Ant ) )
 		formatString: 0.0%
 		displayFolder: Ventas
-		lineageTag: 4a9e304c-9273-498f-aed7-215c279849cc
+		lineageTag: 5c833135-4944-46cf-8a4b-bd8b810b5b99
 
 	/// Comparación de años completos comparables: enero a noviembre.
 	measure 'Var ene-nov 2011 vs 2010 %' =
@@ -63,17 +63,17 @@ table Medidas
 			    DIVIDE ( V2011 - V2010, V2010 )
 		formatString: 0.0%
 		displayFolder: Ventas
-		lineageTag: fe3a8fdb-c53a-40e4-a409-3902206293f0
+		lineageTag: 24784693-ffa0-4584-a451-43ef20865772
 
 	measure 'Ventas internacionales' = CALCULATE ( [Ventas brutas], Paises[Mercado] = "Internacional" )
 		formatString: £#,0
 		displayFolder: Ventas
-		lineageTag: 29bb816d-0b79-4500-ae0a-b575a98f5bba
+		lineageTag: af6b6e8b-4360-46c5-adec-d9426191e876
 
 	measure '% ventas Reino Unido' = DIVIDE ( CALCULATE ( [Ventas brutas], Paises[Mercado] = "Reino Unido" ), CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Paises ) ) )
 		formatString: 0.0%
 		displayFolder: Ventas
-		lineageTag: 09cc0372-76ca-48d5-be33-bc1e4a7d9169
+		lineageTag: cedca17f-36a8-4468-9827-5c1830921b86
 
 	/// Clientes identificados con al menos una compra en el período.
 	measure 'Clientes activos' =
@@ -84,7 +84,7 @@ table Medidas
 			)
 		formatString: #,0
 		displayFolder: Clientes
-		lineageTag: f8e2e8bd-9759-494b-90ce-e0e8f9d1bf8f
+		lineageTag: 444aa16e-9c73-4039-96e8-f42e7df7dba6
 
 	/// Clientes cuya primera compra cae en el período. En diciembre 2009 todos figuran como nuevos porque el dataset empieza ahí.
 	measure 'Clientes nuevos' =
@@ -94,7 +94,7 @@ table Medidas
 			    CALCULATE ( [Clientes activos], Clientes[PrimeraCompra] >= Ini, Clientes[PrimeraCompra] <= Fin )
 		formatString: #,0
 		displayFolder: Clientes
-		lineageTag: ad0d63a3-7c07-40d4-aff0-202d7f4901f2
+		lineageTag: 4cb06f94-9c03-45db-a3cd-8d858079e9eb
 
 	/// Clientes que compran en el período y ya habían comprado antes.
 	measure 'Clientes recurrentes' =
@@ -103,112 +103,112 @@ table Medidas
 			    CALCULATE ( [Clientes activos], Clientes[PrimeraCompra] < Ini )
 		formatString: #,0
 		displayFolder: Clientes
-		lineageTag: 3ebb2295-9dcd-4730-8410-6222a9e6242d
+		lineageTag: accab219-e896-40d1-b8be-47ff93d1eeb3
 
 	measure '% clientes recurrentes' = DIVIDE ( [Clientes recurrentes], [Clientes activos] )
 		formatString: 0%
 		displayFolder: Clientes
-		lineageTag: 454d9f61-4a88-4482-a506-44749f797025
+		lineageTag: ca4093b1-830d-4ef0-b6e1-ea4e886a9ac1
 
 	measure 'Pedidos por cliente' = DIVIDE ( CALCULATE ( [Pedidos], Clientes[Identificado] = TRUE () ), [Clientes activos] )
 		formatString: 0.0
 		displayFolder: Clientes
-		lineageTag: b4017e68-2ef0-4cd5-bbd7-0728a03e3137
+		lineageTag: 9bf8c0f8-e9a6-41ac-a6e6-71f93baf294e
 
 	measure '% ventas sin cliente identificado' = DIVIDE ( CALCULATE ( [Ventas brutas], Clientes[Identificado] = FALSE () ), [Ventas brutas] )
 		formatString: 0.0%
 		displayFolder: Clientes
-		lineageTag: c7aebbe9-026a-4d26-99e9-4e687ef5cb48
+		lineageTag: 935e1eb7-1923-4466-8d31-4f81b94294e1
 
 	/// Clientes con al menos una compra en los dos años (base de la segmentación RFM).
 	measure 'Clientes RFM' = CALCULATE ( COUNTROWS ( Clientes ), NOT ISBLANK ( Clientes[R] ) )
 		formatString: #,0
 		displayFolder: Clientes
-		lineageTag: 2bd0a66e-fbcf-486c-832f-853f8ad6e6d2
+		lineageTag: a98365e2-2c7a-405d-9c56-3331e0089a0f
 
 	measure '% de clientes' = DIVIDE ( [Clientes RFM], CALCULATE ( [Clientes RFM], REMOVEFILTERS ( Clientes[Segmento], Clientes[SegmentoOrden] ) ) )
 		formatString: 0%
 		displayFolder: Clientes
-		lineageTag: 075bdde5-5ef9-4b3b-8fe2-a14b566a7757
+		lineageTag: 26a7121c-fa3c-4328-9c45-cb3da4f30984
 
 	/// Ventas brutas históricas de los clientes en contexto (todo el período, no responde a filtros de fecha).
 	measure 'Ventas 2 años' = CALCULATE ( SUM ( Clientes[VentasBrutas] ), NOT ISBLANK ( Clientes[R] ) )
 		formatString: £#,0
 		displayFolder: Clientes
-		lineageTag: 84d5bd20-5757-40ae-8b25-b801f6f250e5
+		lineageTag: d212d553-3bf0-442c-9c91-22874deed2f4
 
 	measure '% de ventas' = DIVIDE ( [Ventas 2 años], CALCULATE ( [Ventas 2 años], REMOVEFILTERS ( Clientes[Segmento], Clientes[SegmentoOrden] ) ) )
 		formatString: 0%
 		displayFolder: Clientes
-		lineageTag: 7c954dc9-1708-4ed6-948b-28f71c859671
+		lineageTag: fbcc3f59-6e0c-4308-abe1-d30a2fa525e8
 
 	measure '% ventas top 20% clientes' = DIVIDE ( CALCULATE ( [Ventas 2 años], Clientes[Top20] = TRUE () ), CALCULATE ( [Ventas 2 años], REMOVEFILTERS ( Clientes ) ) )
 		formatString: 0%
 		displayFolder: Clientes
-		lineageTag: e75d462a-888f-4546-9f86-71f0c5958951
+		lineageTag: 13478168-6014-4fb8-98fb-bd8d59f8220a
 
 	measure '% clientes con una sola compra' = DIVIDE ( CALCULATE ( [Clientes RFM], Clientes[Pedidos] = 1 ), [Clientes RFM] )
 		formatString: 0%
 		displayFolder: Clientes
-		lineageTag: ba485817-ebe5-4abe-9912-e6496712ae7e
+		lineageTag: e55a14b2-1ea5-44b9-a829-f0d7f72d6d09
 
 	measure 'Recencia mediana (días)' = CALCULATE ( MEDIAN ( Clientes[RecenciaDias] ), NOT ISBLANK ( Clientes[R] ) )
 		formatString: #,0
 		displayFolder: Clientes
-		lineageTag: 2bb447f5-2b9f-4f9d-93e3-3ee57084ed34
+		lineageTag: c65845fe-97e1-4a0a-b18c-841e3dafdf91
 
 	/// Clientes cuya primera compra cae en el trimestre de la cohorte.
 	measure 'Tamaño de cohorte' = CALCULATE ( COUNTROWS ( Clientes ), Clientes[Cohorte] <> "" )
 		formatString: #,0
 		displayFolder: Clientes
-		lineageTag: b2c8e1ba-90ec-4be0-9466-f4663c8823df
+		lineageTag: b261ecfa-f3e2-4f9c-95ca-24723db2fb30
 
 	/// En la matriz: filas Clientes[Cohorte], columnas Pedidos[TrimDesdeAlta]. Parte de la cohorte que vuelve a comprar N trimestres después del alta.
 	measure 'Retención cohorte %' = DIVIDE ( [Clientes activos], [Tamaño de cohorte] )
 		formatString: 0%
 		displayFolder: Clientes
-		lineageTag: 0098e8ee-1c95-4bf2-a156-46ad3f548669
+		lineageTag: 838378ec-3927-43b5-90d9-6cf53af9a41d
 
 	measure 'Ventas producto' = CALCULATE ( SUM ( VentasProductoMes[Importe] ), VentasProductoMes[Tipo] = "Venta" )
 		formatString: £#,0
 		displayFolder: Productos
-		lineageTag: 6b092423-0b54-43ea-adfe-23477b65d180
+		lineageTag: a109b42c-6d3f-405a-8d6b-d9188604df59
 
 	measure 'Devoluciones producto' = - CALCULATE ( SUM ( VentasProductoMes[Importe] ), VentasProductoMes[Tipo] = "Devolución" )
 		formatString: £#,0
 		displayFolder: Productos
-		lineageTag: 8873b888-0803-4b6d-9f38-f4cbb927b46d
+		lineageTag: e669dbf0-0d1d-4534-b43e-763b5f3b9b16
 
 	measure 'Tasa de devolución producto %' = DIVIDE ( [Devoluciones producto], [Ventas producto] )
 		formatString: 0.0%
 		displayFolder: Productos
-		lineageTag: b1503c3c-ef50-400e-8dc8-27c42e37be49
+		lineageTag: aa47a4e0-7418-4df8-878d-3401601832cf
 
 	/// Ventas menos devoluciones. Es la base del ranking y de las clases ABC: un pedido grande devuelto entero no cuenta como venta.
 	measure 'Ventas netas producto' = [Ventas producto] - [Devoluciones producto]
 		formatString: £#,0
 		displayFolder: Productos
-		lineageTag: a084a12f-1d07-468b-9ba1-1c2de7a25b91
+		lineageTag: 67432107-1082-4dfe-94d0-66a82c85495d
 
 	measure 'Unidades producto' = CALCULATE ( SUM ( VentasProductoMes[Unidades] ), VentasProductoMes[Tipo] = "Venta" )
 		formatString: #,0
 		displayFolder: Productos
-		lineageTag: 781c77b8-7648-4a23-979b-1b9fdff5fc17
+		lineageTag: acb682db-0f36-47d0-8c11-1ef58097614c
 
 	measure 'Productos con venta' = CALCULATE ( DISTINCTCOUNT ( VentasProductoMes[CodProducto] ), VentasProductoMes[Tipo] = "Venta" )
 		formatString: #,0
 		displayFolder: Productos
-		lineageTag: 703bc09a-4d40-4826-acf6-10d2053a98d5
+		lineageTag: 9aff8363-4f34-40ea-8435-ab2f43ebdbb3
 
 	measure '% de ventas producto' = DIVIDE ( [Ventas netas producto], CALCULATE ( [Ventas netas producto], REMOVEFILTERS ( Productos ) ) )
 		formatString: 0%
 		displayFolder: Productos
-		lineageTag: 47f5338a-664e-45dd-922c-98db29f62953
+		lineageTag: 8514e4b6-3567-4943-aa90-2584b4634fe2
 
 	measure '% de productos' = DIVIDE ( [Productos con venta], CALCULATE ( [Productos con venta], REMOVEFILTERS ( Productos ) ) )
 		formatString: 0%
 		displayFolder: Productos
-		lineageTag: 95f7dd77-076f-4e23-81c0-9beac4087a15
+		lineageTag: 83657769-0ce9-4e98-bfa1-9e44788517c9
 
 	/// Parte acumulada de las ventas netas hasta este producto, ordenando de mayor a menor.
 	measure 'Pareto % acumulado' =
@@ -220,7 +220,79 @@ table Medidas
 			    IF ( NOT ISBLANK ( V ), DIVIDE ( SUMX ( FILTER ( T, [@v] >= V ), [@v] ), Tot ) )
 		formatString: 0.0%
 		displayFolder: Productos
-		lineageTag: f29ccf6a-43a1-4f44-bf9a-89ee7285825d
+		lineageTag: 43e20e95-4b34-4900-b50a-205bcbaf1c30
+
+	measure 'Ventas ene-nov 2010' = CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 1, 1 ), DATE ( 2010, 11, 30 ) ) )
+		formatString: £#,0
+		displayFolder: Historia
+		lineageTag: e5ab1ae0-11e3-4071-8d8a-95ee628b5dd5
+
+	measure 'Ventas ene-nov 2011' = CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2011, 1, 1 ), DATE ( 2011, 11, 30 ) ) )
+		formatString: £#,0
+		displayFolder: Historia
+		lineageTag: fdebf0a7-860f-4b30-b77f-8e4d0f5f1e7c
+
+	measure 'Pedidos ene-nov 2010' = CALCULATE ( [Pedidos], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 1, 1 ), DATE ( 2010, 11, 30 ) ) )
+		formatString: #,0
+		displayFolder: Historia
+		lineageTag: 09346b2c-497e-453e-a0c8-79bf91084d0c
+
+	measure 'Pedidos ene-nov 2011' = CALCULATE ( [Pedidos], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2011, 1, 1 ), DATE ( 2011, 11, 30 ) ) )
+		formatString: #,0
+		displayFolder: Historia
+		lineageTag: bb06b6dd-e0d6-4afc-ad53-b82f0c5cfc23
+
+	/// Pedidos de más o de menos, valuados al ticket de 2010.
+	measure 'Efecto pedidos' = ( [Pedidos ene-nov 2011] - [Pedidos ene-nov 2010] ) * DIVIDE ( [Ventas ene-nov 2010], [Pedidos ene-nov 2010] )
+		formatString: +£#,0;-£#,0
+		displayFolder: Historia
+		lineageTag: 844c18c8-cedf-45fe-b172-e7c70ef7bbac
+
+	/// Cambio de ticket aplicado a los pedidos de 2011.
+	measure 'Efecto ticket' = [Pedidos ene-nov 2011] * ( DIVIDE ( [Ventas ene-nov 2011], [Pedidos ene-nov 2011] ) - DIVIDE ( [Ventas ene-nov 2010], [Pedidos ene-nov 2010] ) )
+		formatString: +£#,0;-£#,0
+		displayFolder: Historia
+		lineageTag: 3e4c586e-06fe-4a8d-a6c4-598cd0ae157e
+
+	/// Tiene que dar 0.
+	measure 'Control puente' = [Ventas ene-nov 2011] - [Ventas ene-nov 2010] - [Efecto pedidos] - [Efecto ticket]
+		formatString: #,0.00
+		displayFolder: Historia
+		lineageTag: d6d36de0-a57e-4fb1-8a57-83e316442681
+
+	/// Valores de la cascada: ventas 2010 más los dos efectos dan las ventas 2011.
+	measure 'Puente ventas' =
+			SWITCH (
+			    SELECTEDVALUE ( Efectos[Efecto] ),
+			    "Ene-nov 2010", [Ventas ene-nov 2010],
+			    "Pedidos", [Efecto pedidos],
+			    "Ticket", [Efecto ticket]
+			)
+		formatString: £#,0
+		displayFolder: Historia
+		lineageTag: 6a4184b5-dbbc-44b7-a18d-7d79c0bd57ee
+
+	/// Diciembre 2011 tiene datos hasta el día 9: se compara contra el mes completo y contra el mismo tramo de 2010.
+	measure 'Ventas tramo diciembre' =
+			SWITCH (
+			    SELECTEDVALUE ( Tramos[Tramo] ),
+			    "Dic 2010, mes completo", CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 12, 1 ), DATE ( 2010, 12, 31 ) ) ),
+			    "Dic 2011, días 1 al 9", CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2011, 12, 1 ), DATE ( 2011, 12, 9 ) ) ),
+			    "Dic 2010, días 1 al 9", CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 12, 1 ), DATE ( 2010, 12, 9 ) ) )
+			)
+		formatString: £#,0
+		displayFolder: Historia
+		lineageTag: fff85bb0-b822-4d8e-a967-42ba0b6e8b28
+
+	measure 'Var dic contra mes completo %' = DIVIDE ( CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2011, 12, 1 ), DATE ( 2011, 12, 9 ) ) ), CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 12, 1 ), DATE ( 2010, 12, 31 ) ) ) ) - 1
+		formatString: +0.0%;-0.0%
+		displayFolder: Historia
+		lineageTag: 1ce600c5-ade3-48b4-bd4f-fb10f2e48102
+
+	measure 'Var dic contra mismo tramo %' = DIVIDE ( CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2011, 12, 1 ), DATE ( 2011, 12, 9 ) ) ), CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 12, 1 ), DATE ( 2010, 12, 9 ) ) ) ) - 1
+		formatString: +0.0%;-0.0%
+		displayFolder: Historia
+		lineageTag: 0661783c-0834-4ffe-950d-8349b2bd0db5
 
 	measure 'Período (texto)' =
 			VAR Ini = CALCULATE ( MIN ( Pedidos[Fecha] ), REMOVEFILTERS () )
@@ -228,7 +300,7 @@ table Medidas
 			RETURN
 			    "UCI Online Retail II · " & FORMAT ( Ini, "dd/mm/yyyy" ) & " al " & FORMAT ( Fin, "dd/mm/yyyy" )
 		displayFolder: Textos
-		lineageTag: 00f31737-c753-4862-8b8b-aed7294f8f73
+		lineageTag: e181f04b-dde5-4250-992a-f7703d8e1e1c
 
 	measure 'Var ene-nov ventas netas %' =
 			VAR A = CALCULATE ( [Ventas netas], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2011, Calendario[MesNum] <= 11 )
@@ -237,15 +309,15 @@ table Medidas
 			    DIVIDE ( A - B, B )
 		formatString: 0.0%
 		displayFolder: Tarjetas
-		lineageTag: 7a0d320f-2fa9-4d5a-af53-f517f85de4ca
+		lineageTag: 4680d07d-dbae-4c0d-8285-84e6b0088c36
 
 	measure 'Delta ventas netas (texto)' = FORMAT ( [Var ene-nov ventas netas %], "+0.0%;-0.0%;0.0%" ) & " ene-nov 2011 vs 2010"
 		displayFolder: Tarjetas
-		lineageTag: 813ca19c-8fb7-4750-8be4-6d37eb05f22b
+		lineageTag: 3bc98d32-f85c-4d0b-9a53-9a896038e41c
 
 	measure 'Delta ventas netas (color)' = IF ( [Var ene-nov ventas netas %] < 0, "#C0392B", "#1A8F4A" )
 		displayFolder: Tarjetas
-		lineageTag: 2ac4552b-1118-4f90-9d18-2a8535705fce
+		lineageTag: 45b4b443-7306-4a42-aac1-a58ac52e1018
 
 	measure 'Var ene-nov pedidos %' =
 			VAR A = CALCULATE ( [Pedidos], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2011, Calendario[MesNum] <= 11 )
@@ -254,15 +326,15 @@ table Medidas
 			    DIVIDE ( A - B, B )
 		formatString: 0.0%
 		displayFolder: Tarjetas
-		lineageTag: 649a3355-ac21-46b2-a897-aa6f8d50e4e9
+		lineageTag: adfbe9f9-48ae-438d-8f09-4b70789232c4
 
 	measure 'Delta pedidos (texto)' = FORMAT ( [Var ene-nov pedidos %], "+0.0%;-0.0%;0.0%" ) & " ene-nov 2011 vs 2010"
 		displayFolder: Tarjetas
-		lineageTag: f0daaaa2-0014-4edf-8377-08054927298c
+		lineageTag: e721ffdf-8d0f-4a78-8743-b255afcd60e7
 
 	measure 'Delta pedidos (color)' = IF ( [Var ene-nov pedidos %] < 0, "#C0392B", "#1A8F4A" )
 		displayFolder: Tarjetas
-		lineageTag: 21f0b577-2ee0-4cea-ab2e-29933e1b4b0b
+		lineageTag: e0248f8e-4798-4337-9b2b-dc4c1840af45
 
 	measure 'Var ene-nov ticket %' =
 			VAR A = CALCULATE ( [Ticket promedio], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2011, Calendario[MesNum] <= 11 )
@@ -271,15 +343,15 @@ table Medidas
 			    DIVIDE ( A - B, B )
 		formatString: 0.0%
 		displayFolder: Tarjetas
-		lineageTag: 9f806db5-8064-4ec4-9404-063129179672
+		lineageTag: c6b6b73a-cdb0-41db-9dfb-36d52344f089
 
 	measure 'Delta ticket (texto)' = FORMAT ( [Var ene-nov ticket %], "+0.0%;-0.0%;0.0%" ) & " ene-nov 2011 vs 2010"
 		displayFolder: Tarjetas
-		lineageTag: 49de124e-698f-44b9-b6be-9e33f616bb00
+		lineageTag: d2914e6c-888d-4b17-9ed6-6b31a0bb9447
 
 	measure 'Delta ticket (color)' = IF ( [Var ene-nov ticket %] < 0, "#C0392B", "#1A8F4A" )
 		displayFolder: Tarjetas
-		lineageTag: 77020a79-3853-4420-8be7-223dffd8056b
+		lineageTag: 066f5cf2-c77b-48d3-a4ce-755a925d62e2
 
 	measure 'Var ene-nov clientes %' =
 			VAR A = CALCULATE ( [Clientes activos], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2011, Calendario[MesNum] <= 11 )
@@ -288,28 +360,28 @@ table Medidas
 			    DIVIDE ( A - B, B )
 		formatString: 0.0%
 		displayFolder: Tarjetas
-		lineageTag: 48e1ef72-bbe2-4581-b69d-60c2e2c74a2e
+		lineageTag: 59450dcf-7302-44db-bc31-74f84d3aee21
 
 	measure 'Delta clientes (texto)' = FORMAT ( [Var ene-nov clientes %], "+0.0%;-0.0%;0.0%" ) & " ene-nov 2011 vs 2010"
 		displayFolder: Tarjetas
-		lineageTag: 328a1a37-c06c-4d6f-b73e-6fea3739e6db
+		lineageTag: cf77ecd1-59fc-4248-bac5-60ea3828ba4f
 
 	measure 'Delta clientes (color)' = IF ( [Var ene-nov clientes %] < 0, "#C0392B", "#1A8F4A" )
 		displayFolder: Tarjetas
-		lineageTag: 4489c459-d928-4ebd-8424-ce43365a383f
+		lineageTag: 6b8bbf15-5f74-4610-b019-21c9df2deaea
 
 	measure 'Delta crecimiento (texto)' = "Ventas brutas, contra ene-nov 2010"
 		displayFolder: Tarjetas
-		lineageTag: bb60bd71-f1af-484e-9acc-7d818dcfc102
+		lineageTag: 44a71701-e192-41d5-b5dd-9af7a465c74a
 
 	measure 'Delta crecimiento (color)' = "#5E6B66"
 		displayFolder: Tarjetas
-		lineageTag: 87f2c794-244b-4cfe-8521-30fe3fd74950
+		lineageTag: 28d972ec-38e0-41ad-9c77-dc478b4ce2df
 
 	column 'Columna'
 		dataType: int64
 		isHidden
-		lineageTag: 6606e2fc-7682-47a1-a1d2-e935390dad62
+		lineageTag: 898e2fb3-c6fb-46d7-aea1-ea70f4422eb3
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [x]
