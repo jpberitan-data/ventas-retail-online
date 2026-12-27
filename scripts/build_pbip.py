@@ -275,9 +275,9 @@ RETURN
 for base, expr in [('ventas netas', '[Ventas netas]'), ('pedidos', '[Pedidos]'), ('ticket', '[Ticket promedio]'), ('clientes', '[Clientes activos]')]:
     m(f'Var ene-nov {base} %', 'Tarjetas', PCT1, var_en(expr))
     m(f'Delta {base} (texto)', 'Tarjetas', None, f'FORMAT ( [Var ene-nov {base} %], "+0.0%;-0.0%;0.0%" ) & " ene-nov 2011 vs 2010"')
-    m(f'Delta {base} (color)', 'Tarjetas', None, f'IF ( [Var ene-nov {base} %] < 0, "#C0392B", "#1A8F4A" )')
+    m(f'Delta {base} (color)', 'Tarjetas', None, f'IF ( [Var ene-nov {base} %] < 0, "#A63A2B", "#1B6B45" )')
 m('Delta crecimiento (texto)', 'Tarjetas', None, '"Ventas brutas, contra ene-nov 2010"')
-m('Delta crecimiento (color)', 'Tarjetas', None, '"#5E6B66"')
+m('Delta crecimiento (color)', 'Tarjetas', None, '"#4F5E55"')
 
 mb = ''
 for name, folder, fmt, dax, desc in M:
@@ -446,7 +446,7 @@ for i, (k, meas, t) in enumerate([('e1', 'Efecto pedidos', 'Por menos pedidos'),
     vis('pb', k, 'card', 24 + i * 310, 88, 294, 120, roles={"Values": [FM(meas)]}, title=t, z=i + 1)
 vis('pb', 'cascada', 'waterfallChart', 24, 224, 920, 480, roles={"Category": [FC('Efectos', 'Efecto')], "Y": [FM('Puente ventas')]},
     title='De las ventas de enero a noviembre de 2010 a las de 2011', sort=(FC('Efectos', 'Efecto'), 'Ascending'), z=10,
-    objects={"sentimentColors": [{"properties": {"increaseFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#1E8463'"}}}}}, "decreaseFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#C25B4A'"}}}}}, "totalFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#BF8A30'"}}}}}}}]})
+    objects={"sentimentColors": [{"properties": {"increaseFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#0F3828'"}}}}}, "decreaseFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#A63A2B'"}}}}}, "totalFill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#C7AB6E'"}}}}}}}]})
 textbox('pb', 'insight', 960, 88, 296, 616, [[('Cómo leerlo', H)], [('La primera barra son las ventas de enero a noviembre de 2010. La segunda resta los pedidos que faltaron, valuados al ticket de 2010. La tercera suma el ticket más alto sobre los pedidos de 2011. El total son las ventas de 2011.', TXTS)], [('', TXTS)], [('Los pedidos de menos restaron £ 319 mil; el ticket más alto sumó £ 577 mil.', TXTS)]], z=11)
 
 # Página 3 · El mismo tramo

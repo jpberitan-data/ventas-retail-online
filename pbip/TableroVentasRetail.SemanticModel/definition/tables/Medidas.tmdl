@@ -315,7 +315,7 @@ table Medidas
 		displayFolder: Tarjetas
 		lineageTag: 3bc98d32-f85c-4d0b-9a53-9a896038e41c
 
-	measure 'Delta ventas netas (color)' = IF ( [Var ene-nov ventas netas %] < 0, "#C0392B", "#1A8F4A" )
+	measure 'Delta ventas netas (color)' = IF ( [Var ene-nov ventas netas %] < 0, "#A63A2B", "#1B6B45" )
 		displayFolder: Tarjetas
 		lineageTag: 45b4b443-7306-4a42-aac1-a58ac52e1018
 
@@ -332,7 +332,7 @@ table Medidas
 		displayFolder: Tarjetas
 		lineageTag: e721ffdf-8d0f-4a78-8743-b255afcd60e7
 
-	measure 'Delta pedidos (color)' = IF ( [Var ene-nov pedidos %] < 0, "#C0392B", "#1A8F4A" )
+	measure 'Delta pedidos (color)' = IF ( [Var ene-nov pedidos %] < 0, "#A63A2B", "#1B6B45" )
 		displayFolder: Tarjetas
 		lineageTag: e0248f8e-4798-4337-9b2b-dc4c1840af45
 
@@ -349,7 +349,7 @@ table Medidas
 		displayFolder: Tarjetas
 		lineageTag: d2914e6c-888d-4b17-9ed6-6b31a0bb9447
 
-	measure 'Delta ticket (color)' = IF ( [Var ene-nov ticket %] < 0, "#C0392B", "#1A8F4A" )
+	measure 'Delta ticket (color)' = IF ( [Var ene-nov ticket %] < 0, "#A63A2B", "#1B6B45" )
 		displayFolder: Tarjetas
 		lineageTag: 066f5cf2-c77b-48d3-a4ce-755a925d62e2
 
@@ -366,7 +366,7 @@ table Medidas
 		displayFolder: Tarjetas
 		lineageTag: cf77ecd1-59fc-4248-bac5-60ea3828ba4f
 
-	measure 'Delta clientes (color)' = IF ( [Var ene-nov clientes %] < 0, "#C0392B", "#1A8F4A" )
+	measure 'Delta clientes (color)' = IF ( [Var ene-nov clientes %] < 0, "#A63A2B", "#1B6B45" )
 		displayFolder: Tarjetas
 		lineageTag: 6b8bbf15-5f74-4610-b019-21c9df2deaea
 
@@ -374,7 +374,7 @@ table Medidas
 		displayFolder: Tarjetas
 		lineageTag: 44a71701-e192-41d5-b5dd-9af7a465c74a
 
-	measure 'Delta crecimiento (color)' = "#5E6B66"
+	measure 'Delta crecimiento (color)' = "#4F5E55"
 		displayFolder: Tarjetas
 		lineageTag: 28d972ec-38e0-41ad-9c77-dc478b4ce2df
 

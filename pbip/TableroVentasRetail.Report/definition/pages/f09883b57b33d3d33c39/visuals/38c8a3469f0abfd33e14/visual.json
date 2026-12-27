@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt",
-                      "color": "#14563F",
+                      "color": "#0F3828",
                       "fontFamily": "Roboto"
                     }
                   }
@@ -35,7 +35,7 @@
                     "value": "La primera barra son las ventas de enero a noviembre de 2010. La segunda resta los pedidos que faltaron, valuados al ticket de 2010. La tercera suma el ticket más alto sobre los pedidos de 2011. El total son las ventas de 2011.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#1E2A26",
+                      "color": "#042315",
                       "fontFamily": "Roboto"
                     }
                   }
@@ -47,7 +47,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#1E2A26",
+                      "color": "#042315",
                       "fontFamily": "Roboto"
                     }
                   }
@@ -59,7 +59,7 @@
                     "value": "Los pedidos de menos restaron £ 319 mil; el ticket más alto sumó £ 577 mil.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#1E2A26",
+                      "color": "#042315",
                       "fontFamily": "Roboto"
                     }
                   }
