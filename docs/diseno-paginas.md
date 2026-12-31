@@ -1,47 +1,73 @@
-# Diseño del tablero (3 páginas, 16:9, 1280 × 720)
+# Diseño de las 5 páginas
 
-Estética Power BI: fondo de página gris claro (#F3F2F1), visuales en tarjetas blancas con sombra suave y letra Segoe UI. Paleta de Power BI: azul #118DFF como color principal, azul oscuro #12239E como segundo y naranja #E66C37 para resaltar. Todo esto está en el tema `tema/TemaVentasRetail.json`. Importes en libras esterlinas, como el dataset.
+Páginas de 1280 × 720 con fondo cálido `#FFFAF4` y una franja verde arriba, con el monograma, la firma y la conclusión de la página como título. Los visuales van en paneles blancos con borde fino; las tarjetas llevan un filo dorado.
 
-## Mensaje principal
+- **Colores:** Verde `#0F3828` para la serie principal, dorado `#C7AB6E` para la segunda serie y rojo ladrillo `#A63A2B` para lo que baja.
+- **Letra:** Roboto. Donde no está instalada, Segoe UI o Arial.
+- **Tema:** `tema/TemaJPBeritan.json`.
+- **Cómo se genera:** `scripts/build_pbip.py` arma el informe y `scripts/aplicar_marca.py` le pone el tema y los fondos.
 
-El negocio no crece por sumar clientes ni pedidos, sino por ticket: de enero a noviembre de 2011 vendió 3,0% más que en 2010 con 3,7% menos pedidos, porque el ticket promedio pasó de £ 476 a £ 509. Y depende de una base chica de clientes: el 20% que más compra explica 77% de las ventas.
+## Página 1: Vendió más con menos pedidos
 
-## Página 1 · Resumen
-
-| Zona | Visual | Contenido |
+| Visual | Título | Qué muestra |
 | --- | --- | --- |
-| Arriba a la izquierda | Cuadro de texto | Título: "Ventas de un comercio online del Reino Unido" |
-| Arriba a la derecha | Tarjeta | `Período (texto)`: "UCI Online Retail II · 01/12/2009 al 09/12/2011" |
-| Fila de 5 tarjetas | Tarjeta | Ventas netas (£ 18,9 M) · Pedidos (39.516) · Ticket promedio (£ 497) · Clientes con compra (5.852) · Crecimiento 2011 ene-nov (3,0%) |
-| Centro e izquierda | Columnas | Ventas brutas por mes. Se ve el pico de noviembre en los dos años (£ 1,43 M y £ 1,45 M) y la caída de diciembre 2011, que llega solo al día 9. |
-| Derecha arriba | Barras | Ventas fuera del Reino Unido por país. Arriba: Irlanda, Países Bajos, Alemania, Francia. |
-| Derecha abajo | Cuadro de texto | Lectura: crecimiento por ticket, estacionalidad de septiembre a noviembre (40% del año) y 85% de las ventas en Reino Unido. |
+| Tarjeta | Fuente y último dato | `Período (texto)` |
+| Tarjeta | Ventas netas | `Ventas netas` |
+| Tarjeta | Pedidos | `Pedidos` |
+| Tarjeta | Ticket promedio | `Ticket promedio` |
+| Tarjeta | Clientes con compra | `Clientes activos` |
+| Tarjeta | Crecimiento 2011 (ene-nov) | `Var ene-nov 2011 vs 2010 %` |
+| Tarjeta | Variación bajo la tarjeta | `Delta ventas netas (texto)` |
+| Tarjeta | Variación bajo la tarjeta | `Delta pedidos (texto)` |
+| Tarjeta | Variación bajo la tarjeta | `Delta ticket (texto)` |
+| Tarjeta | Variación bajo la tarjeta | `Delta clientes (texto)` |
+| Tarjeta | Variación bajo la tarjeta | `Delta crecimiento (texto)` |
+| Columnas | Ventas brutas por mes (diciembre 2011 llega al día 9) | `InicioMes`, `Ventas brutas` |
+| Barras | Ventas fuera del Reino Unido, por país | `PaisES`, `Ventas internacionales` |
+| Texto | Lo que muestran los datos | De enero a noviembre de 2011 vendió 3,0% más que en 2010 (2,3% si se restan las devoluciones) con 3,7% menos pedidos: el ticket pasó de £ 476 a £ 509. Creció por el tamaño de cada compra, no por la cantidad de pedidos. Ojo con diciembre: 2011 llega solo al día 9. |
 
-## Página 2 · Clientes
+## Página 2: Lo hizo el ticket, no los pedidos
 
-| Zona | Visual | Contenido |
+| Visual | Título | Qué muestra |
 | --- | --- | --- |
-| Arriba | Cuadro de texto | Título: "Clientes: quién compra, quién vuelve y quién se va" |
-| Fila de 4 tarjetas | Tarjeta | Ventas del top 20% de clientes (77%) · Clientes con una sola compra (28%) · Pedidos por cliente (6,3) · Ventas sin cliente identificado (13,1%) |
-| Centro izquierda | Barras agrupadas | Segmentos RFM: % de clientes y % de ventas. Campeones son 25% de los clientes y 69% de las ventas; Perdidos, 26% y 4%. |
-| Centro derecha | Matriz | Retención por cohorte: filas Cohorte, columnas TrimDesdeAlta, valor Retención cohorte %. Con formato condicional de fondo. |
-| Abajo izquierda | Columnas apiladas | Clientes recurrentes y nuevos por mes. En 2011, 64% de los clientes activos ya habían comprado antes. |
-| Abajo derecha | Cuadro de texto | Lectura: concentración, recompra y retención por cohorte. |
+| Tarjeta | Fuente y último dato | `Período (texto)` |
+| Tarjeta | Por menos pedidos | `Efecto pedidos` |
+| Tarjeta | Por ticket más alto | `Efecto ticket` |
+| Tarjeta | Control (tiene que dar 0) | `Control puente` |
+| Texto | Cómo leerlo | La primera barra son las ventas de enero a noviembre de 2010. La segunda resta los pedidos que faltaron, valuados al ticket de 2010. La tercera suma el ticket más alto sobre los pedidos de 2011. El total son las ventas de 2011. Los pedidos de menos restaron £ 319 mil; el ticket más alto sumó £ 577 mil. |
+| Cascada | De las ventas de enero a noviembre de 2010 a las de 2011 | `Efecto`, `Puente ventas` |
 
-## Página 3 · Productos
+## Página 3: El diciembre que parecía caer 21%
 
-| Zona | Visual | Contenido |
+| Visual | Título | Qué muestra |
 | --- | --- | --- |
-| Arriba | Cuadro de texto | Título: "Productos: pocos explican casi todo" |
-| Fila de 3 tarjetas | Tarjeta | Productos con venta (4.724) · Tasa de devolución (3,6%) · Importe devuelto (£ 716.426) |
-| Centro izquierda | Columnas agrupadas | Clases ABC: % de productos y % de ventas netas. La clase A son 22% de los productos y 80% de las ventas netas. |
-| Abajo izquierda | Barras | Productos con más importe devuelto. Arriba aparecen los dos pedidos gigantes devueltos enteros. |
-| Derecha | Tabla | Top productos por ventas netas, con unidades, tasa de devolución y Pareto acumulado. Primero: Regency Cakestand 3 Tier (£ 314.045). |
-| Abajo derecha | Cuadro de texto | Lectura: Pareto de productos y por qué el ranking usa ventas netas. |
+| Tarjeta | Fuente y último dato | `Período (texto)` |
+| Tarjeta | Diciembre 2011 contra diciembre 2010 completo | `Var dic contra mes completo %` |
+| Tarjeta | Diciembre 2011 contra los mismos 9 días de 2010 | `Var dic contra mismo tramo %` |
+| Texto | Lo que muestran los datos | Los datos terminan el 9 de diciembre de 2011. Contra el mes completo de 2010, diciembre cae 21%. Contra los mismos 9 días, crece 51%. Antes de comparar dos períodos: ¿están cerrados?, ¿tienen los mismos días?, si uno está abierto, ¿lo comparo contra el mismo tramo del otro? |
+| Columnas | Ventas brutas de diciembre, según el tramo que se compara | `Tramo`, `Ventas tramo diciembre` |
 
-## Ideas opcionales para pulir
+## Página 4: Uno de cada cinco clientes hace el 77%
 
-- Segmentador de año o de mercado (Reino Unido / Internacional) en la página 1.
-- Información sobre herramientas en la matriz de cohortes con el tamaño de cada cohorte (`Tamaño de cohorte`).
-- Una página 4 con un mapa de ventas por país, si quieres mostrar visuales de mapa.
-- Marcadores para pasar de "todo el período" a "2011" con un clic.
+| Visual | Título | Qué muestra |
+| --- | --- | --- |
+| Tarjeta | Ventas del 20% que más compra | `% ventas top 20% clientes` |
+| Tarjeta | Clientes con una sola compra | `% clientes con una sola compra` |
+| Tarjeta | Pedidos por cliente | `Pedidos por cliente` |
+| Tarjeta | Ventas sin cliente identificado | `% ventas sin cliente identificado` |
+| Barras | Segmentos RFM: parte de los clientes y de las ventas | `Segmento`, `% de clientes`, `% de ventas` |
+| Matriz | Retención por cohorte: % que vuelve a comprar N trimestres después del alta | `Cohorte`, `TrimDesdeAlta`, `Retención cohorte %` |
+| Columnas apiladas | Clientes con compra cada mes: recurrentes y nuevos | `InicioMes`, `Clientes recurrentes`, `Clientes nuevos` |
+| Texto | Lo que muestran los datos | El 20% de los clientes que más compra explica 77% de las ventas y 72% de los clientes volvió a comprar al menos una vez. Las cohortes captadas desde 2010 vuelven entre 21% y 51% por trimestre, contra 48% a 70% de la base que ya compraba en diciembre 2009. |
+
+## Página 5: Pocos productos explican casi todo
+
+| Visual | Título | Qué muestra |
+| --- | --- | --- |
+| Tarjeta | Productos con venta | `Productos con venta` |
+| Tarjeta | Tasa de devolución | `Tasa de devolución %` |
+| Tarjeta | Importe devuelto | `Devoluciones` |
+| Tabla | Top productos por ventas netas, con devoluciones y Pareto | `Producto`, `Ventas netas producto`, `Unidades producto`, `Tasa de devolución producto %`, `Pareto % acumulado` |
+| Columnas | Clases ABC: la clase A hace el 80% de las ventas netas | `ClaseABC`, `% de productos`, `% de ventas producto` |
+| Barras | Productos con más importe devuelto | `Producto`, `Devoluciones producto` |
+| Texto | Lo que muestran los datos | 1.038 productos, 22% de los que tienen venta, hacen 80% de las ventas netas. La devolución general es 3,6%, pero dos pedidos gigantes devueltos enteros (80.995 Paper Craft Little Birdie y 74.215 frascos de cerámica) inflan las ventas brutas: por eso el ranking usa ventas netas. |

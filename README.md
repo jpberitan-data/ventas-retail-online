@@ -14,9 +14,9 @@ Y depende de una base chica: el 20% de los clientes que más compra explica el 7
 
 ## Vista previa
 
-![Página Resumen](capturas/vista-previa-resumen.png)
+![Página 1: Vendió más con menos pedidos](capturas/vista-previa-resumen.png)
 
-> Vista previa aproximada de la página Resumen, dibujada con los datos reales del tablero. No es una captura de Power BI; las capturas reales se suman al guardar el .pbix.
+> Vista previa aproximada de la página 1, dibujada con los datos reales del tablero. No es una captura de Power BI; las capturas reales se suman al guardar el .pbix.
 
 ## Páginas
 
@@ -30,11 +30,11 @@ Cada página tiene como título su conclusión, para que el tablero se lea como 
 
 ## Diseño
 
-Los tableros comparten una misma identidad visual: franja superior verde con mi monograma y la firma, acentos dorados sobre los indicadores, fondo cálido y tipografía Roboto. La jerarquía es simple: el número manda, los títulos de cada panel van en gris y las tablas tienen encabezados livianos. Los colores de las series (verde, dorado y violeta) se eligieron para distinguirse también con daltonismo.
+Los tableros comparten una misma identidad visual: franja superior verde con mi monograma y la firma, acentos dorados sobre los indicadores, fondo cálido y tipografía Roboto. La jerarquía es simple: el número manda, los títulos de cada panel van en gris y las tablas tienen encabezados livianos. Los colores de las series (verde, dorado, gris y beige) son los de la marca.
 
 - `tema/TemaJPBeritan.json`: tema de Power BI con la paleta, la tipografía y el estilo de tarjetas, tablas y ejes.
 - `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página (con el logo de `tema/logo-jb-dorado.png`) y ajusta títulos y subtítulos.
-- Debajo de cada tarjeta del Resumen va la variación de enero a noviembre 2011 contra el mismo período de 2010, en verde si sube y en rojo ladrillo si baja (medidas `Delta … (texto)` y `Delta … (color)`).
+- Debajo de cada tarjeta de la página 1 va la variación de enero a noviembre 2011 contra el mismo período de 2010, en verde si sube y en rojo ladrillo si baja (medidas `Delta … (texto)` y `Delta … (color)`).
 - Roboto se ve solo si está instalada en la computadora donde se mira, también en Power BI web (es gratuita en Google Fonts). Sin ella, el tema pasa a Segoe UI o Arial, nunca a una letra con serifa.
 
 ## Parte de la serie «Kilos y pesos» (capítulo 4)
@@ -69,7 +69,7 @@ Esquema estrella con dos tablas de hechos. El millón de líneas se agregó por 
 | `Productos` | 4.738 | Clase ABC y ranking por ventas netas |
 | `Paises` | 43 | País y mercado (Reino Unido o internacional) |
 
-Las 37 medidas, explicadas una por una, están en [`docs/modelo-y-medidas.md`](docs/modelo-y-medidas.md).
+Las 62 medidas, explicadas una por una, están en [`docs/modelo-y-medidas.md`](docs/modelo-y-medidas.md).
 
 ## Medidas DAX destacadas
 

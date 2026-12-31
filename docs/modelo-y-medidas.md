@@ -10,7 +10,7 @@
 | Clientes | Dimensión | `dim_cliente.csv` | 5.876 | Un cliente por fila, más una fila "Sin ID" para las ventas sin cliente. Primera y última compra, cohorte trimestral, pedidos, ventas, recencia, puntajes R, F y M (1 a 5), segmento RFM y marca Top20. |
 | Productos | Dimensión | `dim_producto.csv` | 4.738 | Nombre, descripción original, clase ABC, ranking y ventas brutas y netas de cada producto. |
 | Paises | Dimensión | `dim_pais.csv` | 43 | Nombre en español y mercado (Reino Unido o Internacional). |
-| Medidas | Tabla de medidas | DAX `ROW("x", 0)` (columna oculta) | 1 | Guarda las 37 medidas, ordenadas en carpetas. |
+| Medidas | Tabla de medidas | DAX `ROW("x", 0)` (columna oculta) | 1 | Guarda las 62 medidas, ordenadas en carpetas. |
 
 ## Relaciones (todas muchos a uno, filtro en una dirección)
 
@@ -455,3 +455,114 @@ Var dic contra mismo tramo % =
 DIVIDE ( CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2011, 12, 1 ), DATE ( 2011, 12, 9 ) ) ), CALCULATE ( [Ventas brutas], REMOVEFILTERS ( Calendario ), DATESBETWEEN ( Calendario[Date], DATE ( 2010, 12, 1 ), DATE ( 2010, 12, 9 ) ) ) ) - 1
 ```
 
+### Variaciones que van debajo de las tarjetas
+
+**Var ene-nov ventas netas %**
+
+```dax
+Var ene-nov ventas netas % =
+VAR A = CALCULATE ( [Ventas netas], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2011, Calendario[MesNum] <= 11 )
+VAR B = CALCULATE ( [Ventas netas], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2010, Calendario[MesNum] <= 11 )
+RETURN
+    DIVIDE ( A - B, B )
+```
+
+**Delta ventas netas (texto)**
+
+```dax
+Delta ventas netas (texto) =
+FORMAT ( [Var ene-nov ventas netas %], "+0.0%;-0.0%;0.0%" ) & " ene-nov 2011 vs 2010"
+```
+
+**Delta ventas netas (color)**
+
+```dax
+Delta ventas netas (color) =
+IF ( [Var ene-nov ventas netas %] < 0, "#A63A2B", "#1B6B45" )
+```
+
+**Var ene-nov pedidos %**
+
+```dax
+Var ene-nov pedidos % =
+VAR A = CALCULATE ( [Pedidos], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2011, Calendario[MesNum] <= 11 )
+VAR B = CALCULATE ( [Pedidos], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2010, Calendario[MesNum] <= 11 )
+RETURN
+    DIVIDE ( A - B, B )
+```
+
+**Delta pedidos (texto)**
+
+```dax
+Delta pedidos (texto) =
+FORMAT ( [Var ene-nov pedidos %], "+0.0%;-0.0%;0.0%" ) & " ene-nov 2011 vs 2010"
+```
+
+**Delta pedidos (color)**
+
+```dax
+Delta pedidos (color) =
+IF ( [Var ene-nov pedidos %] < 0, "#A63A2B", "#1B6B45" )
+```
+
+**Var ene-nov ticket %**
+
+```dax
+Var ene-nov ticket % =
+VAR A = CALCULATE ( [Ticket promedio], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2011, Calendario[MesNum] <= 11 )
+VAR B = CALCULATE ( [Ticket promedio], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2010, Calendario[MesNum] <= 11 )
+RETURN
+    DIVIDE ( A - B, B )
+```
+
+**Delta ticket (texto)**
+
+```dax
+Delta ticket (texto) =
+FORMAT ( [Var ene-nov ticket %], "+0.0%;-0.0%;0.0%" ) & " ene-nov 2011 vs 2010"
+```
+
+**Delta ticket (color)**
+
+```dax
+Delta ticket (color) =
+IF ( [Var ene-nov ticket %] < 0, "#A63A2B", "#1B6B45" )
+```
+
+**Var ene-nov clientes %**
+
+```dax
+Var ene-nov clientes % =
+VAR A = CALCULATE ( [Clientes activos], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2011, Calendario[MesNum] <= 11 )
+VAR B = CALCULATE ( [Clientes activos], REMOVEFILTERS ( Calendario ), Calendario[Año] = 2010, Calendario[MesNum] <= 11 )
+RETURN
+    DIVIDE ( A - B, B )
+```
+
+**Delta clientes (texto)**
+
+```dax
+Delta clientes (texto) =
+FORMAT ( [Var ene-nov clientes %], "+0.0%;-0.0%;0.0%" ) & " ene-nov 2011 vs 2010"
+```
+
+**Delta clientes (color)**
+
+```dax
+Delta clientes (color) =
+IF ( [Var ene-nov clientes %] < 0, "#A63A2B", "#1B6B45" )
+```
+
+**Delta crecimiento (texto)**
+
+```dax
+Delta crecimiento (texto) =
+"Ventas brutas, contra ene-nov 2010"
+```
+
+**Delta crecimiento (color)**
+
+```dax
+Delta crecimiento (color) =
+"#4F5E55"
+```
