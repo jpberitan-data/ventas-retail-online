@@ -254,8 +254,8 @@ table Medidas
 		displayFolder: Historia
 		lineageTag: 3e4c586e-06fe-4a8d-a6c4-598cd0ae157e
 
-	/// Tiene que dar 0.
-	measure 'Control puente' = [Ventas ene-nov 2011] - [Ventas ene-nov 2010] - [Efecto pedidos] - [Efecto ticket]
+	/// Tiene que dar 0. Redondeado a centavos.
+	measure 'Control puente' = ROUND ( [Ventas ene-nov 2011] - [Ventas ene-nov 2010] - [Efecto pedidos] - [Efecto ticket], 2 )
 		formatString: #,0.00
 		displayFolder: Historia
 		lineageTag: d6d36de0-a57e-4fb1-8a57-83e316442681

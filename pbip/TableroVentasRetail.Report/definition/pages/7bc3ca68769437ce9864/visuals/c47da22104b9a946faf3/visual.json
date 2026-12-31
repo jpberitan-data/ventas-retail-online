@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "c47da22104b9a946faf3",
   "position": {
     "x": 640,
@@ -41,7 +41,8 @@
                 }
               },
               "queryRef": "Medidas.Ventas netas producto",
-              "nativeQueryRef": "Ventas netas producto"
+              "nativeQueryRef": "Ventas netas producto",
+              "displayName": "Ventas netas"
             },
             {
               "field": {
@@ -55,7 +56,8 @@
                 }
               },
               "queryRef": "Medidas.Unidades producto",
-              "nativeQueryRef": "Unidades producto"
+              "nativeQueryRef": "Unidades producto",
+              "displayName": "Unidades"
             },
             {
               "field": {
@@ -69,7 +71,8 @@
                 }
               },
               "queryRef": "Medidas.Tasa de devolución producto %",
-              "nativeQueryRef": "Tasa de devolución producto %"
+              "nativeQueryRef": "Tasa de devolución producto %",
+              "displayName": "Devuelto %"
             },
             {
               "field": {
@@ -83,7 +86,8 @@
                 }
               },
               "queryRef": "Medidas.Pareto % acumulado",
-              "nativeQueryRef": "Pareto % acumulado"
+              "nativeQueryRef": "Pareto % acumulado",
+              "displayName": "Pareto %"
             }
           ]
         }
@@ -106,6 +110,93 @@
         ],
         "isDefaultSort": true
       }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "216D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Productos.Producto"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Ventas netas producto"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Unidades producto"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Tasa de devolución producto %"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Pareto % acumulado"
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

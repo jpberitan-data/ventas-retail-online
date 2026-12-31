@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "aa1222bd5ce91d182910",
   "position": {
     "x": 560,
@@ -45,7 +45,8 @@
                 }
               },
               "queryRef": "Pedidos.TrimDesdeAlta",
-              "nativeQueryRef": "TrimDesdeAlta"
+              "nativeQueryRef": "TrimDesdeAlta",
+              "displayName": "Trimestres desde el alta"
             }
           ]
         },
@@ -68,6 +69,28 @@
           ]
         }
       }
+    },
+    "objects": {
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

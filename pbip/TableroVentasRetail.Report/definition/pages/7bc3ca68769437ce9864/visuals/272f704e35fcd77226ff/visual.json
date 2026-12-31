@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "272f704e35fcd77226ff",
   "position": {
     "x": 24,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Productos.ClaseABC",
-              "nativeQueryRef": "ClaseABC"
+              "nativeQueryRef": "ClaseABC",
+              "displayName": "Clase ABC"
             }
           ]
         },

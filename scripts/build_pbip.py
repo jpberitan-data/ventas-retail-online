@@ -1,4 +1,4 @@
-"""Genera el proyecto de Power BI (.pbip: modelo TMDL + informe PBIR de 3 páginas).
+"""Genera el proyecto de Power BI (.pbip: modelo TMDL + informe PBIR de 5 páginas).
 
 Uso:  python build_pbip.py <carpeta_salida_pbip> <tema.json> <metricas.json>
 """
@@ -136,7 +136,7 @@ def cat_table(nombre, campo, filas):
     body += f'\tpartition {nombre} = calculated\n\t\tmode: import\n\t\tsource = DATATABLE ( "{campo}", STRING, "Orden", INTEGER, {{ {datos} }} )\n\n'
     w(f'{SM}/definition/tables/{nombre}.tmdl', f"table {nombre}\n\tlineageTag: {g()}\n\n" + body)
 cat_table('Efectos', 'Efecto', ['Ene-nov 2010', 'Pedidos', 'Ticket'])
-cat_table('Tramos', 'Tramo', ['Dic 2010, mes completo', 'Dic 2011, días 1 al 9', 'Dic 2010, días 1 al 9'])
+cat_table('Tramos', 'Tramo', ['Dic 2010, mes completo', 'Dic 2010, días 1 al 9', 'Dic 2011, días 1 al 9'])
 
 # ------------------------------------------------------------------ medidas
 M = []  # (nombre, carpeta, formato, dax, descripción)
@@ -242,7 +242,7 @@ m('Pedidos ene-nov 2010', 'Historia', N0, tramo('[Pedidos]', 2010))
 m('Pedidos ene-nov 2011', 'Historia', N0, tramo('[Pedidos]', 2011))
 m('Efecto pedidos', 'Historia', '+£#,0;-£#,0', '( [Pedidos ene-nov 2011] - [Pedidos ene-nov 2010] ) * DIVIDE ( [Ventas ene-nov 2010], [Pedidos ene-nov 2010] )', 'Pedidos de más o de menos, valuados al ticket de 2010.')
 m('Efecto ticket', 'Historia', '+£#,0;-£#,0', '[Pedidos ene-nov 2011] * ( DIVIDE ( [Ventas ene-nov 2011], [Pedidos ene-nov 2011] ) - DIVIDE ( [Ventas ene-nov 2010], [Pedidos ene-nov 2010] ) )', 'Cambio de ticket aplicado a los pedidos de 2011.')
-m('Control puente', 'Historia', '#,0.00', '[Ventas ene-nov 2011] - [Ventas ene-nov 2010] - [Efecto pedidos] - [Efecto ticket]', 'Tiene que dar 0.')
+m('Control puente', 'Historia', '#,0.00', 'ROUND ( [Ventas ene-nov 2011] - [Ventas ene-nov 2010] - [Efecto pedidos] - [Efecto ticket], 2 )', 'Tiene que dar 0. Redondeado a centavos.')
 m('Puente ventas', 'Historia', GBP, '''
 SWITCH (
     SELECTEDVALUE ( Efectos[Efecto] ),
@@ -305,15 +305,14 @@ w(f'{SM}/definition/relationships.tmdl', ''.join(f"relationship {g()}\n\tfromCol
 S = 'https://developer.microsoft.com/json-schemas/fabric/item/report'
 wj(f'{RP}/definition.pbir', {"$schema": f"{S}/definitionProperties/1.0.0/schema.json", "version": "4.0", "datasetReference": {"byPath": {"path": f"../{NAME}.SemanticModel"}}})
 wj(f'{RP}/.platform', {"$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json", "metadata": {"type": "Report", "displayName": NAME}, "config": {"version": "2.0", "logicalId": g()}})
-wj(f'{RP}/definition/version.json', {"$schema": f"{S}/definition/versionMetadata/1.0.0/schema.json", "version": "1.0.0"})
+wj(f'{RP}/definition/version.json', {"$schema": f"{S}/definition/versionMetadata/1.0.0/schema.json", "version": "2.0.0"})
 tema = json.load(open(TEMA, encoding='utf-8'))
 wj(f'{RP}/StaticResources/RegisteredResources/TemaVentasRetail.json', tema)
 wj(f'{RP}/StaticResources/SharedResources/BaseThemes/CY24SU06.json', tema)
 wj(f'{RP}/definition/report.json', {
-    "$schema": f"{S}/definition/report/1.0.0/schema.json",
+    "$schema": f"{S}/definition/report/2.0.0/schema.json",
     "themeCollection": {"baseTheme": {"name": "CY24SU06", "reportVersionAtImport": "5.55", "type": "SharedResources"},
                         "customTheme": {"name": "TemaVentasRetail.json", "reportVersionAtImport": "5.55", "type": "RegisteredResources"}},
-    "layoutOptimization": "None",
     "resourcePackages": [
         {"name": "SharedResources", "type": "SharedResources", "items": [{"name": "CY24SU06", "path": "BaseThemes/CY24SU06.json", "type": "BaseTheme"}]},
         {"name": "RegisteredResources", "type": "RegisteredResources", "items": [{"name": "TemaVentasRetail.json", "path": "TemaVentasRetail.json", "type": "CustomTheme"}]}],
@@ -329,10 +328,19 @@ def FC(t, p):
 
 
 def proj(f):
+    f, nombre = f if isinstance(f, tuple) else (f, None)   # (campo, nombre que se lee)
     k = 'Measure' if 'Measure' in f else 'Column'
     ent = f[k]['Expression']['SourceRef']['Entity']
     p = f[k]['Property']
-    return {"field": f, "queryRef": f"{ent}.{p}", "nativeQueryRef": p}
+    r = {"field": f, "queryRef": f"{ent}.{p}", "nativeQueryRef": p}
+    return dict(r, displayName=nombre) if nombre else r
+
+
+def anchos(ws):
+    """Ancho fijo por columna, para que la tabla entre sin barra horizontal."""
+    lv = lambda v: {"expr": {"Literal": {"Value": v}}}
+    return {"columnHeaders": [{"properties": {"autoSizeColumnWidth": lv("false")}}],
+            "columnWidth": [{"properties": {"value": lv(f"{an}D")}, "selector": {"metadata": q}} for q, an in ws]}
 
 
 def lit(s):
@@ -352,7 +360,7 @@ def vis(page, key, vtype, x, y, wd, ht, roles=None, title=None, sort=None, objec
         v["visualContainerObjects"] = {"title": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "text": lit(title)}}]}
     if vtype != 'textbox':
         v["drillFilterOtherVisuals"] = True
-    obj = {"$schema": f"{S}/definition/visualContainer/1.0.0/schema.json", "name": name,
+    obj = {"$schema": f"{S}/definition/visualContainer/2.0.0/schema.json", "name": name,
            "position": {"x": x, "y": y, "z": z, "width": wd, "height": ht, "tabOrder": z}, "visual": v}
     wj(f'{RP}/definition/pages/{hx(page)}/visuals/{name}/visual.json', obj)
 
@@ -378,11 +386,11 @@ H = {"fontWeight": "bold", "fontSize": "12pt", "color": "#252423"}
 TXTS = {"fontSize": "11pt", "color": "#252423"}
 pages = [('p1', '1 · Vender más con menos'), ('pb', '2 · Pedidos y ticket'), ('pd', '3 · El mismo tramo'), ('p2', '4 · Clientes'), ('p3', '5 · Productos')]
 for pid, disp in pages:
-    wj(f'{RP}/definition/pages/{hx(pid)}/page.json', {"$schema": f"{S}/definition/page/1.0.0/schema.json", "name": hx(pid), "displayName": disp, "displayOption": "FitToPage", "height": 720, "width": 1280})
+    wj(f'{RP}/definition/pages/{hx(pid)}/page.json', {"$schema": f"{S}/definition/page/2.0.0/schema.json", "name": hx(pid), "displayName": disp, "displayOption": "FitToPage", "height": 720, "width": 1280})
 wj(f'{RP}/definition/pages/pages.json', {"$schema": f"{S}/definition/pagesMetadata/1.0.0/schema.json", "pageOrder": [hx(p) for p, _ in pages], "activePageName": hx('p1')})
 
 INS = dict(met.get('textos', {}))
-INS['p1'] = ('De enero a noviembre de 2011 vendió 3,0% más que en 2010 con 3,7% menos pedidos: el ticket pasó de £ 476 a £ 509. '
+INS['p1'] = ('De enero a noviembre de 2011 vendió 3,0% más que en 2010 (2,3% si se restan las devoluciones) con 3,7% menos pedidos: el ticket pasó de £ 476 a £ 509. '
              'Creció por el tamaño de cada compra, no por la cantidad de pedidos. Ojo con diciembre: 2011 llega solo al día 9.')
 sub_obj = {"labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "10D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#605E5C'"}}}}}}}],
            "categoryLabels": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}]}
@@ -396,16 +404,16 @@ for i, (k, meas, t) in enumerate(cards):
     vis('p1', k, 'card', 24 + i * 248, 88, 232, 120, roles={"Values": [FM(meas)]}, title=t, z=i + 1)
     delta('p1', k + 'd', 24 + i * 248, 88, 232, ['ventas netas', 'pedidos', 'ticket', 'clientes', 'crecimiento'][i], 20 + i)
 vis('p1', 'mes', 'clusteredColumnChart', 24, 216, 820, 488,
-    roles={"Category": [FC('Calendario', 'InicioMes')], "Y": [FM('Ventas brutas')]},
+    roles={"Category": [(FC('Calendario', 'InicioMes'), 'Mes')], "Y": [FM('Ventas brutas')]},
     title='Ventas brutas por mes (diciembre 2011 llega al día 9)', z=10)
 vis('p1', 'pais', 'clusteredBarChart', 860, 216, 396, 300,
-    roles={"Category": [FC('Paises', 'PaisES')], "Y": [FM('Ventas internacionales')]},
+    roles={"Category": [(FC('Paises', 'PaisES'), 'País')], "Y": [FM('Ventas internacionales')]},
     title='Ventas fuera del Reino Unido, por país', sort=(FM('Ventas internacionales'), 'Descending'), z=11)
 textbox('p1', 'insight', 860, 532, 396, 172, [[('Lo que muestran los datos', H)], [(INS.get('p1', '(se completa con los datos)'), TXTS)]], z=12)
 
 # Página 2 · Clientes
 textbox('p2', 'titulo', 24, 12, 1232, 64, [[('Uno de cada cinco clientes hace el 77%', B)]])
-cards2 = [('k1', '% ventas top 20% clientes', 'Ventas del 20% de clientes que más compra'),
+cards2 = [('k1', '% ventas top 20% clientes', 'Ventas del 20% que más compra'),
           ('k2', '% clientes con una sola compra', 'Clientes con una sola compra'),
           ('k3', 'Pedidos por cliente', 'Pedidos por cliente'),
           ('k4', '% ventas sin cliente identificado', 'Ventas sin cliente identificado')]
@@ -415,10 +423,12 @@ vis('p2', 'rfm', 'clusteredBarChart', 24, 216, 520, 300,
     roles={"Category": [FC('Clientes', 'Segmento')], "Y": [FM('% de clientes'), FM('% de ventas')]},
     title='Segmentos RFM: parte de los clientes y de las ventas', sort=(FC('Clientes', 'Segmento'), 'Ascending'), z=10)
 vis('p2', 'cohorte', 'pivotTable', 560, 216, 696, 300,
-    roles={"Rows": [FC('Clientes', 'Cohorte')], "Columns": [FC('Pedidos', 'TrimDesdeAlta')], "Values": [FM('Retención cohorte %')]},
-    title='Retención por cohorte: % que vuelve a comprar N trimestres después del alta', z=11)
+    roles={"Rows": [FC('Clientes', 'Cohorte')], "Columns": [(FC('Pedidos', 'TrimDesdeAlta'), 'Trimestres desde el alta')], "Values": [FM('Retención cohorte %')]},
+    title='Retención por cohorte: % que vuelve a comprar N trimestres después del alta', z=11,
+    # sin totales: el de abajo divide por todas las cohortes, también las que todavía no llegaron a ese trimestre
+    objects={"subTotals": [{"properties": {k: {"expr": {"Literal": {"Value": "false"}}} for k in ('rowSubtotals', 'columnSubtotals')}}]})
 vis('p2', 'nuevos', 'columnChart', 24, 532, 820, 172,
-    roles={"Category": [FC('Calendario', 'InicioMes')], "Y": [FM('Clientes recurrentes'), FM('Clientes nuevos')]},
+    roles={"Category": [(FC('Calendario', 'InicioMes'), 'Mes')], "Y": [FM('Clientes recurrentes'), FM('Clientes nuevos')]},
     title='Clientes con compra cada mes: recurrentes y nuevos', z=12)
 textbox('p2', 'insight', 860, 532, 396, 172, [[('Lo que muestran los datos', H)], [(INS.get('p2', '(se completa con los datos)'), TXTS)]], z=13)
 
@@ -429,20 +439,21 @@ cards3 = [('k1', 'Productos con venta', 'Productos con venta'), ('k2', 'Tasa de 
 for i, (k, meas, t) in enumerate(cards3):
     vis('p3', k, 'card', 24 + i * 208, 88, 192, 112, roles={"Values": [FM(meas)]}, title=t, z=i + 1)
 vis('p3', 'abc', 'clusteredColumnChart', 24, 216, 600, 300,
-    roles={"Category": [FC('Productos', 'ClaseABC')], "Y": [FM('% de productos'), FM('% de ventas producto')]},
+    roles={"Category": [(FC('Productos', 'ClaseABC'), 'Clase ABC')], "Y": [FM('% de productos'), FM('% de ventas producto')]},
     title='Clases ABC: la clase A hace el 80% de las ventas netas', sort=(FC('Productos', 'ClaseABC'), 'Ascending'), z=10)
 vis('p3', 'devol', 'clusteredBarChart', 24, 532, 600, 172,
     roles={"Category": [FC('Productos', 'Producto')], "Y": [FM('Devoluciones producto')]},
     title='Productos con más importe devuelto', sort=(FM('Devoluciones producto'), 'Descending'), z=11)
 vis('p3', 'tabla', 'tableEx', 640, 88, 616, 444,
-    roles={"Values": [FC('Productos', 'Producto'), FM('Ventas netas producto'), FM('Unidades producto'), FM('Tasa de devolución producto %'), FM('Pareto % acumulado')]},
-    title='Top productos por ventas netas, con devoluciones y Pareto', sort=(FM('Ventas netas producto'), 'Descending'), z=12)
+    roles={"Values": [FC('Productos', 'Producto'), (FM('Ventas netas producto'), 'Ventas netas'), (FM('Unidades producto'), 'Unidades'), (FM('Tasa de devolución producto %'), 'Devuelto %'), (FM('Pareto % acumulado'), 'Pareto %')]},
+    title='Top productos por ventas netas, con devoluciones y Pareto', sort=(FM('Ventas netas producto'), 'Descending'), z=12,
+    objects=anchos([('Productos.Producto', 216), ('Medidas.Ventas netas producto', 90), ('Medidas.Unidades producto', 88), ('Medidas.Tasa de devolución producto %', 82), ('Medidas.Pareto % acumulado', 74)]))
 textbox('p3', 'insight', 640, 548, 616, 156, [[('Lo que muestran los datos', H)], [(INS.get('p3', '(se completa con los datos)'), TXTS)]], z=13)
 
 # Página 2 · Puente de pedidos y ticket
 textbox('pb', 'titulo', 24, 12, 880, 64, [[('Lo hizo el ticket, no los pedidos', B)]])
 vis('pb', 'sub', 'card', 912, 16, 344, 56, roles={"Values": [FM('Período (texto)')]}, objects=sub_obj)
-for i, (k, meas, t) in enumerate([('e1', 'Efecto pedidos', 'Por menos pedidos'), ('e2', 'Efecto ticket', 'Por ticket más alto'), ('e3', 'Control puente', 'Control: total menos efectos (tiene que dar 0)')]):
+for i, (k, meas, t) in enumerate([('e1', 'Efecto pedidos', 'Por menos pedidos'), ('e2', 'Efecto ticket', 'Por ticket más alto'), ('e3', 'Control puente', 'Control (tiene que dar 0)')]):
     vis('pb', k, 'card', 24 + i * 310, 88, 294, 120, roles={"Values": [FM(meas)]}, title=t, z=i + 1)
 vis('pb', 'cascada', 'waterfallChart', 24, 224, 920, 480, roles={"Category": [FC('Efectos', 'Efecto')], "Y": [FM('Puente ventas')]},
     title='De las ventas de enero a noviembre de 2010 a las de 2011', sort=(FC('Efectos', 'Efecto'), 'Ascending'), z=10,

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "a41007617937434e7057",
   "position": {
     "x": 860,
@@ -24,7 +24,7 @@
                       "fontWeight": "bold",
                       "fontSize": "12pt",
                       "color": "#0F3828",
-                      "fontFamily": "Roboto"
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                     }
                   }
                 ]
@@ -32,11 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "De enero a noviembre de 2011 vendió 3,0% más que en 2010 con 3,7% menos pedidos: el ticket pasó de £ 476 a £ 509. Creció por el tamaño de cada compra, no por la cantidad de pedidos. Ojo con diciembre: 2011 llega solo al día 9.",
+                    "value": "De enero a noviembre de 2011 vendió 3,0% más que en 2010 (2,3% si se restan las devoluciones) con 3,7% menos pedidos: el ticket pasó de £ 476 a £ 509. Creció por el tamaño de cada compra, no por la cantidad de pedidos. Ojo con diciembre: 2011 llega solo al día 9.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#042315",
-                      "fontFamily": "Roboto"
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                     }
                   }
                 ]

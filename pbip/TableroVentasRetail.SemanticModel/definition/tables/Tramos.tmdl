@@ -23,5 +23,5 @@ table Tramos
 
 	partition Tramos = calculated
 		mode: import
-		source = DATATABLE ( "Tramo", STRING, "Orden", INTEGER, { { "Dic 2010, mes completo", 1 }, { "Dic 2011, días 1 al 9", 2 }, { "Dic 2010, días 1 al 9", 3 } } )
+		source = DATATABLE ( "Tramo", STRING, "Orden", INTEGER, { { "Dic 2010, mes completo", 1 }, { "Dic 2010, días 1 al 9", 2 }, { "Dic 2011, días 1 al 9", 3 } } )
 

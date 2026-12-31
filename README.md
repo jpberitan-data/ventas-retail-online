@@ -1,6 +1,6 @@
 # Ventas de un comercio online · tablero en Power BI
 
-Tablero de 3 páginas sobre clientes, recompra, segmentación RFM, ticket promedio, productos y devoluciones de un comercio online real del Reino Unido. Dataset público UCI Online Retail II, con más de un millón de líneas de factura de 2009 a 2011.
+Tablero de 5 páginas sobre clientes, recompra, segmentación RFM, ticket promedio, productos y devoluciones de un comercio online real del Reino Unido. Dataset público UCI Online Retail II, con más de un millón de líneas de factura de 2009 a 2011.
 
 ## La pregunta de negocio
 
@@ -35,7 +35,7 @@ Los tableros comparten una misma identidad visual: franja superior verde con mi 
 - `tema/TemaJPBeritan.json`: tema de Power BI con la paleta, la tipografía y el estilo de tarjetas, tablas y ejes.
 - `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página (con el logo de `tema/logo-jb-dorado.png`) y ajusta títulos y subtítulos.
 - Debajo de cada tarjeta del Resumen va la variación de enero a noviembre 2011 contra el mismo período de 2010, en verde si sube y en rojo ladrillo si baja (medidas `Delta … (texto)` y `Delta … (color)`).
-- Para que Power BI Desktop muestre Roboto, la fuente tiene que estar instalada en Windows (es gratuita en Google Fonts). Sin ella, Power BI usa su fuente por defecto.
+- Roboto se ve solo si está instalada en la computadora donde se mira, también en Power BI web (es gratuita en Google Fonts). Sin ella, el tema pasa a Segoe UI o Arial, nunca a una letra con serifa.
 
 ## Parte de la serie «Kilos y pesos» (capítulo 4)
 

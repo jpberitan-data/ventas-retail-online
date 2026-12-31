@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "656c8ed86f4a9f0e505e",
   "position": {
     "x": 24,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendario.InicioMes",
-              "nativeQueryRef": "InicioMes"
+              "nativeQueryRef": "InicioMes",
+              "displayName": "Mes"
             }
           ]
         },

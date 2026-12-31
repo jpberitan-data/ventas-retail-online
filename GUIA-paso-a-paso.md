@@ -62,4 +62,4 @@ RETURN
 6. Nueva tabla `Medidas = ROW ( "x", 0 )` y oculta su columna.
 7. Relaciones, en la vista de modelo: las 5 de `docs/modelo-y-medidas.md`.
 8. Crea las medidas en la tabla `Medidas`, copiando el DAX de `docs/modelo-y-medidas.md`. Ojo con los nombres: algunas medidas usan otras, así que tienen que llamarse exactamente igual.
-9. Aplica el tema y arma las 3 páginas siguiendo `docs/diseno-paginas.md`.
+9. Aplica el tema y arma las 5 páginas siguiendo `docs/diseno-paginas.md`.

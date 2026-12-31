@@ -363,7 +363,7 @@ Dos tablas calculadas para las categorías:
 
 ```dax
 Efectos = DATATABLE ( "Efecto", STRING, "Orden", INTEGER, { { "Ene-nov 2010", 1 }, { "Pedidos", 2 }, { "Ticket", 3 } } )
-Tramos = DATATABLE ( "Tramo", STRING, "Orden", INTEGER, { { "Dic 2010, mes completo", 1 }, { "Dic 2011, días 1 al 9", 2 }, { "Dic 2010, días 1 al 9", 3 } } )
+Tramos = DATATABLE ( "Tramo", STRING, "Orden", INTEGER, { { "Dic 2010, mes completo", 1 }, { "Dic 2010, días 1 al 9", 2 }, { "Dic 2011, días 1 al 9", 3 } } )
 ```
 
 Ordená `Efecto` y `Tramo` por `Orden`.
@@ -414,7 +414,7 @@ Efecto ticket =
 
 ```dax
 Control puente =
-[Ventas ene-nov 2011] - [Ventas ene-nov 2010] - [Efecto pedidos] - [Efecto ticket]
+ROUND ( [Ventas ene-nov 2011] - [Ventas ene-nov 2010] - [Efecto pedidos] - [Efecto ticket], 2 )
 ```
 
 **Puente ventas**
